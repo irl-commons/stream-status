@@ -1,0 +1,4707 @@
+{
+  "format": "stream-status-in-band-golden-vectors",
+  "v": 0,
+  "uuid": "8e9bc50184474a47adc32e36cd0859f4",
+  "bin": "golden_vectors.bin",
+  "bin_sha256": "5dc99115e20bacc498947c466fb6ce1db30f25ddaaa93ef9801e935acccb8631",
+  "budgets": {
+    "timing_cbor_max": 64,
+    "detail_cbor_max": 240,
+    "timing_wire_max": 132,
+    "detail_wire_max": 396,
+    "per_frame_rate_max": 8184,
+    "legacy136_au_reserve": 24,
+    "legacy136_rate_max": 1440,
+    "combined_au_max": 420,
+    "combined_rate_max": 9624,
+    "wire_definition": "4-byte start code + NAL header + SEI header + payload + rbsp trailing bits + emulation prevention"
+  },
+  "vectors": [
+    {
+      "id": "timing-minimal",
+      "kind": "timing",
+      "description": "Per-frame timing tag: v b f t ck c, synced clock, camera.",
+      "input": {
+        "v": 0,
+        "b": "31894774e556ddc1",
+        "f": 0,
+        "t": 1796515199950,
+        "ck": "s",
+        "c": "cam"
+      },
+      "cbor_hex": "a66162703331383934373734653535366464633161636363616d61660061741b000001a248a67bce61760062636b6173",
+      "cbor_bytes": 48,
+      "cbor_limit": 64,
+      "reserve_wire": 132,
+      "nal": {
+        "h264": {
+          "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660061741b00000301a248a67bce61760062636b617380",
+          "codec": "h264",
+          "payload": 64,
+          "rbsp": 67,
+          "ep_bytes": 1,
+          "nal": 69,
+          "wire": 73,
+          "pre_ep_wire": 72,
+          "ep_positions": [
+            53
+          ],
+          "bin": {
+            "offset": 0,
+            "length": 73,
+            "sha256": "307591fb67dc5ceff0b2c0199dade980a1851a9680c3bb4dcb57642796b0243a"
+          },
+          "limit": 132,
+          "within_limit": true
+        },
+        "hevc": {
+          "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660061741b00000301a248a67bce61760062636b617380",
+          "codec": "hevc",
+          "payload": 64,
+          "rbsp": 67,
+          "ep_bytes": 1,
+          "nal": 70,
+          "wire": 74,
+          "pre_ep_wire": 73,
+          "ep_positions": [
+            54
+          ],
+          "bin": {
+            "offset": 73,
+            "length": 74,
+            "sha256": "6ac58e5a5189566f602bb5f46f420818c7be29e5a3bf5830f50bdee5b65835e2"
+          },
+          "limit": 132,
+          "within_limit": true
+        }
+      },
+      "expanded": {
+        "via": "in-band",
+        "v": 0,
+        "source": {
+          "boot": "31894774e556ddc1"
+        },
+        "frame": {
+          "wall_ms": 1796515199950,
+          "number": 0,
+          "clock": "synced",
+          "content": "camera"
+        },
+        "valid_for_ms": 6000
+      }
+    },
+    {
+      "id": "timing-max-fields",
+      "kind": "timing",
+      "description": "Largest per-frame timing tag: f and t at uint64 max. Still within 64 B of CBOR.",
+      "input": {
+        "v": 0,
+        "b": "31894774e556ddc1",
+        "f": 18446744073709551615,
+        "t": 18446744073709551615,
+        "ck": "u",
+        "c": "unk"
+      },
+      "cbor_hex": "a661627033313839343737346535353664646331616363756e6b61661bffffffffffffffff61741bffffffffffffffff61760062636b6175",
+      "cbor_bytes": 56,
+      "cbor_limit": 64,
+      "reserve_wire": 132,
+      "nal": {
+        "h264": {
+          "hex": "0605488e9bc50184474a47adc32e36cd0859f4a661627033313839343737346535353664646331616363756e6b61661bffffffffffffffff61741bffffffffffffffff61760062636b617580",
+          "codec": "h264",
+          "payload": 72,
+          "rbsp": 75,
+          "ep_bytes": 0,
+          "nal": 76,
+          "wire": 80,
+          "pre_ep_wire": 80,
+          "ep_positions": [],
+          "bin": {
+            "offset": 147,
+            "length": 80,
+            "sha256": "3bef2aba79794a37a9f6045cc6c3e3e4023ce2e667711f07895b90f70ff8c9b7"
+          },
+          "limit": 132,
+          "within_limit": true
+        },
+        "hevc": {
+          "hex": "4e0105488e9bc50184474a47adc32e36cd0859f4a661627033313839343737346535353664646331616363756e6b61661bffffffffffffffff61741bffffffffffffffff61760062636b617580",
+          "codec": "hevc",
+          "payload": 72,
+          "rbsp": 75,
+          "ep_bytes": 0,
+          "nal": 77,
+          "wire": 81,
+          "pre_ep_wire": 81,
+          "ep_positions": [],
+          "bin": {
+            "offset": 227,
+            "length": 81,
+            "sha256": "99510334415444dd89b2983d8eb7ce6069544da35f9d4e8f026badf3a26eb724"
+          },
+          "limit": 132,
+          "within_limit": true
+        }
+      },
+      "expanded": {
+        "via": "in-band",
+        "v": 0,
+        "source": {
+          "boot": "31894774e556ddc1"
+        },
+        "frame": {
+          "wall_ms": 18446744073709551615,
+          "number": 18446744073709551615,
+          "clock": "unknown",
+          "content": "unknown"
+        },
+        "valid_for_ms": 6000
+      }
+    },
+    {
+      "id": "timing-draft-cu",
+      "kind": "timing",
+      "description": "DRAFT: the proposed optional clock-uncertainty key `cu` (ms) at its uint16 maximum, on top of the largest timing tag. v0 readers ignore it.",
+      "input": {
+        "v": 0,
+        "b": "31894774e556ddc1",
+        "f": 18446744073709551615,
+        "t": 18446744073709551615,
+        "ck": "s",
+        "c": "cam",
+        "cu": 65535
+      },
+      "cbor_hex": "a76162703331383934373734653535366464633161636363616d61661bffffffffffffffff61741bffffffffffffffff61760062636b617362637519ffff",
+      "cbor_bytes": 62,
+      "cbor_limit": 64,
+      "reserve_wire": 132,
+      "nal": {
+        "h264": {
+          "hex": "06054e8e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d61661bffffffffffffffff61741bffffffffffffffff61760062636b617362637519ffff80",
+          "codec": "h264",
+          "payload": 78,
+          "rbsp": 81,
+          "ep_bytes": 0,
+          "nal": 82,
+          "wire": 86,
+          "pre_ep_wire": 86,
+          "ep_positions": [],
+          "bin": {
+            "offset": 308,
+            "length": 86,
+            "sha256": "3223cf318c4e40e74b3b823d30e32a512e29653379659c6655a40f09970eb113"
+          },
+          "limit": 132,
+          "within_limit": true
+        },
+        "hevc": {
+          "hex": "4e01054e8e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d61661bffffffffffffffff61741bffffffffffffffff61760062636b617362637519ffff80",
+          "codec": "hevc",
+          "payload": 78,
+          "rbsp": 81,
+          "ep_bytes": 0,
+          "nal": 83,
+          "wire": 87,
+          "pre_ep_wire": 87,
+          "ep_positions": [],
+          "bin": {
+            "offset": 394,
+            "length": 87,
+            "sha256": "67bc8dae8289a52916519e30025a277e5f3a313de4c92e15bba53392e51d39e2"
+          },
+          "limit": 132,
+          "within_limit": true
+        }
+      },
+      "expanded": {
+        "via": "in-band",
+        "v": 0,
+        "source": {
+          "boot": "31894774e556ddc1"
+        },
+        "frame": {
+          "wall_ms": 18446744073709551615,
+          "number": 18446744073709551615,
+          "clock": "synced",
+          "content": "camera"
+        },
+        "valid_for_ms": 6000
+      },
+      "draft": true
+    },
+    {
+      "id": "detail-untrimmed",
+      "kind": "detail",
+      "description": "Detail tag with four links (sending, sending, idle, disconnected), video rate, encoder settings and power. Fits without trimming.",
+      "input": {
+        "timing": {
+          "v": 0,
+          "b": "31894774e556ddc1",
+          "f": 120,
+          "t": 1796515199950,
+          "ck": "s",
+          "c": "cam"
+        },
+        "snapshot": {
+          "configured_slots": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "links": [
+            {
+              "slot": 0,
+              "state": 3,
+              "tx_bps": 2480000,
+              "age_ms": 0
+            },
+            {
+              "slot": 1,
+              "state": 3,
+              "tx_bps": 1910000,
+              "age_ms": 0
+            },
+            {
+              "slot": 2,
+              "state": 2,
+              "tx_bps": 0,
+              "age_ms": 0
+            },
+            {
+              "slot": 3,
+              "state": 1,
+              "tx_bps": null,
+              "age_ms": 0
+            }
+          ],
+          "vb": 5812000,
+          "encoder": [
+            2,
+            1920,
+            1080,
+            60,
+            1,
+            6000000,
+            120
+          ],
+          "power": [
+            1,
+            87,
+            false
+          ],
+          "power_age_ms": 0,
+          "extra": {}
+        }
+      },
+      "untrimmed_detail": {
+        "n": 4,
+        "l": [
+          [
+            0,
+            3,
+            2480000
+          ],
+          [
+            1,
+            3,
+            1910000
+          ],
+          [
+            2,
+            2,
+            0
+          ],
+          [
+            3,
+            1,
+            null
+          ]
+        ],
+        "vb": 5812000,
+        "e": [
+          2,
+          1920,
+          1080,
+          60,
+          1,
+          6000000,
+          120
+        ],
+        "p": [
+          1,
+          87,
+          false
+        ]
+      },
+      "outcome": "untrimmed",
+      "dropped_slots": [],
+      "cbor_hex": "a76162703331383934373734653535366464633161636363616d6166187861741b000001a248a67bce61760062636b617368785f6578745f7478a561658702190780190438183c011a005b8d801878616c848300031a0025d7808301031a001d24f083020200830301f6616e04617083011857f46276621a0058af20",
+      "cbor_bytes": 124,
+      "cbor_limit": 240,
+      "nal": {
+        "h264": {
+          "hex": "06058c8e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d6166187861741b00000301a248a67bce61760062636b617368785f6578745f7478a561658702190780190438183c011a005b8d801878616c848300031a0025d7808301031a001d24f083020200830301f6616e04617083011857f46276621a0058af2080",
+          "codec": "h264",
+          "payload": 140,
+          "rbsp": 143,
+          "ep_bytes": 1,
+          "nal": 145,
+          "wire": 149,
+          "pre_ep_wire": 148,
+          "ep_positions": [
+            54
+          ],
+          "bin": {
+            "offset": 481,
+            "length": 149,
+            "sha256": "962cb15e7210900b71884b17e9c3910a491d4a0bc560374828dc7fc033a758ee"
+          },
+          "limit": 396,
+          "within_limit": true,
+          "outcome": "untrimmed",
+          "trace": [
+            {
+              "rows": 4,
+              "cbor_bytes": 124,
+              "wire": 149,
+              "ep_bytes": 1,
+              "fits": true,
+              "action": "fits"
+            }
+          ]
+        },
+        "hevc": {
+          "hex": "4e01058c8e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d6166187861741b00000301a248a67bce61760062636b617368785f6578745f7478a561658702190780190438183c011a005b8d801878616c848300031a0025d7808301031a001d24f083020200830301f6616e04617083011857f46276621a0058af2080",
+          "codec": "hevc",
+          "payload": 140,
+          "rbsp": 143,
+          "ep_bytes": 1,
+          "nal": 146,
+          "wire": 150,
+          "pre_ep_wire": 149,
+          "ep_positions": [
+            55
+          ],
+          "bin": {
+            "offset": 630,
+            "length": 150,
+            "sha256": "d7d2c2bcc37b062dc78c6fcad32e3082689c920c28eb58ffaeba0fffcd845df4"
+          },
+          "limit": 396,
+          "within_limit": true,
+          "outcome": "untrimmed",
+          "trace": [
+            {
+              "rows": 4,
+              "cbor_bytes": 124,
+              "wire": 150,
+              "ep_bytes": 1,
+              "fits": true,
+              "action": "fits"
+            }
+          ]
+        }
+      },
+      "expanded": {
+        "via": "in-band",
+        "v": 0,
+        "source": {
+          "boot": "31894774e556ddc1"
+        },
+        "frame": {
+          "wall_ms": 1796515199950,
+          "number": 120,
+          "clock": "synced",
+          "content": "camera"
+        },
+        "valid_for_ms": 6000
+      },
+      "detail": {
+        "links_configured": 4,
+        "links": [
+          {
+            "slot": 0,
+            "state": "registered_sending",
+            "tx_bps": 2480000
+          },
+          {
+            "slot": 1,
+            "state": "registered_sending",
+            "tx_bps": 1910000
+          },
+          {
+            "slot": 2,
+            "state": "registered_idle",
+            "tx_bps": 0
+          },
+          {
+            "slot": 3,
+            "state": "disconnected",
+            "tx_bps": null
+          }
+        ],
+        "links_complete": true,
+        "video_bps": 5812000,
+        "encoder": {
+          "codec": "hevc",
+          "width": 1920,
+          "height": 1080,
+          "fps": [
+            60,
+            1
+          ],
+          "target_bps": 6000000,
+          "gop_frames": 120
+        },
+        "power": {
+          "source": "battery",
+          "charge_pct": 87,
+          "charging": false
+        }
+      }
+    },
+    {
+      "id": "detail-trimmed",
+      "kind": "detail",
+      "description": "Twenty configured links with uint32-size rates: capped at 16 rows, then the highest slots dropped until the tag fits 240 B CBOR and 396 B on wire. `n` stays 20, `more` is true.",
+      "input": {
+        "timing": {
+          "v": 0,
+          "b": "31894774e556ddc1",
+          "f": 1099511627776,
+          "t": 1796515199950,
+          "ck": "s",
+          "c": "cam"
+        },
+        "snapshot": {
+          "configured_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "links": [
+            {
+              "slot": 0,
+              "state": 3,
+              "tx_bps": 4000000000,
+              "age_ms": 0
+            },
+            {
+              "slot": 1,
+              "state": 3,
+              "tx_bps": 3999992081,
+              "age_ms": 0
+            },
+            {
+              "slot": 2,
+              "state": 3,
+              "tx_bps": 3999984162,
+              "age_ms": 0
+            },
+            {
+              "slot": 3,
+              "state": 3,
+              "tx_bps": 3999976243,
+              "age_ms": 0
+            },
+            {
+              "slot": 4,
+              "state": 3,
+              "tx_bps": 3999968324,
+              "age_ms": 0
+            },
+            {
+              "slot": 5,
+              "state": 3,
+              "tx_bps": 3999960405,
+              "age_ms": 0
+            },
+            {
+              "slot": 6,
+              "state": 3,
+              "tx_bps": 3999952486,
+              "age_ms": 0
+            },
+            {
+              "slot": 7,
+              "state": 3,
+              "tx_bps": 3999944567,
+              "age_ms": 0
+            },
+            {
+              "slot": 8,
+              "state": 3,
+              "tx_bps": 3999936648,
+              "age_ms": 0
+            },
+            {
+              "slot": 9,
+              "state": 3,
+              "tx_bps": 3999928729,
+              "age_ms": 0
+            },
+            {
+              "slot": 10,
+              "state": 3,
+              "tx_bps": 3999920810,
+              "age_ms": 0
+            },
+            {
+              "slot": 11,
+              "state": 3,
+              "tx_bps": 3999912891,
+              "age_ms": 0
+            },
+            {
+              "slot": 12,
+              "state": 3,
+              "tx_bps": 3999904972,
+              "age_ms": 0
+            },
+            {
+              "slot": 13,
+              "state": 3,
+              "tx_bps": 3999897053,
+              "age_ms": 0
+            },
+            {
+              "slot": 14,
+              "state": 3,
+              "tx_bps": 3999889134,
+              "age_ms": 0
+            },
+            {
+              "slot": 15,
+              "state": 3,
+              "tx_bps": 3999881215,
+              "age_ms": 0
+            },
+            {
+              "slot": 16,
+              "state": 3,
+              "tx_bps": 3999873296,
+              "age_ms": 0
+            },
+            {
+              "slot": 17,
+              "state": 3,
+              "tx_bps": 3999865377,
+              "age_ms": 0
+            },
+            {
+              "slot": 18,
+              "state": 3,
+              "tx_bps": 3999857458,
+              "age_ms": 0
+            },
+            {
+              "slot": 19,
+              "state": 3,
+              "tx_bps": 3999849539,
+              "age_ms": 0
+            }
+          ],
+          "vb": 4294967295,
+          "encoder": [
+            2,
+            3840,
+            2160,
+            60000,
+            1001,
+            4294967295,
+            4294967295
+          ],
+          "power": [
+            3,
+            100,
+            true
+          ],
+          "power_age_ms": 0,
+          "extra": {}
+        }
+      },
+      "untrimmed_detail": {
+        "n": 20,
+        "l": [
+          [
+            0,
+            3,
+            4000000000
+          ],
+          [
+            1,
+            3,
+            3999992081
+          ],
+          [
+            2,
+            3,
+            3999984162
+          ],
+          [
+            3,
+            3,
+            3999976243
+          ],
+          [
+            4,
+            3,
+            3999968324
+          ],
+          [
+            5,
+            3,
+            3999960405
+          ],
+          [
+            6,
+            3,
+            3999952486
+          ],
+          [
+            7,
+            3,
+            3999944567
+          ],
+          [
+            8,
+            3,
+            3999936648
+          ],
+          [
+            9,
+            3,
+            3999928729
+          ],
+          [
+            10,
+            3,
+            3999920810
+          ],
+          [
+            11,
+            3,
+            3999912891
+          ],
+          [
+            12,
+            3,
+            3999904972
+          ],
+          [
+            13,
+            3,
+            3999897053
+          ],
+          [
+            14,
+            3,
+            3999889134
+          ],
+          [
+            15,
+            3,
+            3999881215
+          ]
+        ],
+        "more": true,
+        "vb": 4294967295,
+        "e": [
+          2,
+          3840,
+          2160,
+          60000,
+          1001,
+          4294967295,
+          4294967295
+        ],
+        "p": [
+          3,
+          100,
+          true
+        ]
+      },
+      "outcome": "trimmed",
+      "dropped_slots": [
+        15
+      ],
+      "cbor_hex": "a76162703331383934373734653535366464633161636363616d61661b000001000000000061741b000001a248a67bce61760062636b617368785f6578745f7478a661658702190f0019087019ea601903e91affffffff1affffffff616c8f8300031aee6b28008301031aee6b09118302031aee6aea228303031aee6acb338304031aee6aac448305031aee6a8d558306031aee6a6e668307031aee6a4f778308031aee6a30888309031aee6a1199830a031aee69f2aa830b031aee69d3bb830c031aee69b4cc830d031aee6995dd830e031aee6976ee616e14617083031864f56276621affffffff646d6f7265f5",
+      "cbor_bytes": 239,
+      "cbor_limit": 240,
+      "nal": {
+        "h264": {
+          "hex": "0605ff008e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d61661b000003010000030000030061741b00000301a248a67bce61760062636b617368785f6578745f7478a661658702190f0019087019ea601903e91affffffff1affffffff616c8f8300031aee6b28008301031aee6b09118302031aee6aea228303031aee6acb338304031aee6aac448305031aee6a8d558306031aee6a6e668307031aee6a4f778308031aee6a30888309031aee6a1199830a031aee69f2aa830b031aee69d3bb830c031aee69b4cc830d031aee6995dd830e031aee6976ee616e14617083031864f56276621affffffff646d6f7265f580",
+          "codec": "h264",
+          "payload": 255,
+          "rbsp": 259,
+          "ep_bytes": 4,
+          "nal": 264,
+          "wire": 268,
+          "pre_ep_wire": 264,
+          "ep_positions": [
+            51,
+            55,
+            58,
+            65
+          ],
+          "bin": {
+            "offset": 780,
+            "length": 268,
+            "sha256": "f6976e1afcfd4dfe41e69e2600a688abfa2d59d8456636787d3649492fb3c158"
+          },
+          "limit": 396,
+          "within_limit": true,
+          "outcome": "trimmed",
+          "trace": [
+            {
+              "rows": 16,
+              "cbor_bytes": 247,
+              "wire": 276,
+              "ep_bytes": 4,
+              "fits": false,
+              "action": "drop slot 15"
+            },
+            {
+              "rows": 15,
+              "cbor_bytes": 239,
+              "wire": 268,
+              "ep_bytes": 4,
+              "fits": true,
+              "action": "fits"
+            }
+          ]
+        },
+        "hevc": {
+          "hex": "4e0105ff008e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d61661b000003010000030000030061741b00000301a248a67bce61760062636b617368785f6578745f7478a661658702190f0019087019ea601903e91affffffff1affffffff616c8f8300031aee6b28008301031aee6b09118302031aee6aea228303031aee6acb338304031aee6aac448305031aee6a8d558306031aee6a6e668307031aee6a4f778308031aee6a30888309031aee6a1199830a031aee69f2aa830b031aee69d3bb830c031aee69b4cc830d031aee6995dd830e031aee6976ee616e14617083031864f56276621affffffff646d6f7265f580",
+          "codec": "hevc",
+          "payload": 255,
+          "rbsp": 259,
+          "ep_bytes": 4,
+          "nal": 265,
+          "wire": 269,
+          "pre_ep_wire": 265,
+          "ep_positions": [
+            52,
+            56,
+            59,
+            66
+          ],
+          "bin": {
+            "offset": 1048,
+            "length": 269,
+            "sha256": "cb77f6d96721e8835e54578f1cd5e0e819d59f9534b88dcc7bbb75aeb9be68df"
+          },
+          "limit": 396,
+          "within_limit": true,
+          "outcome": "trimmed",
+          "trace": [
+            {
+              "rows": 16,
+              "cbor_bytes": 247,
+              "wire": 277,
+              "ep_bytes": 4,
+              "fits": false,
+              "action": "drop slot 15"
+            },
+            {
+              "rows": 15,
+              "cbor_bytes": 239,
+              "wire": 269,
+              "ep_bytes": 4,
+              "fits": true,
+              "action": "fits"
+            }
+          ]
+        }
+      },
+      "expanded": {
+        "via": "in-band",
+        "v": 0,
+        "source": {
+          "boot": "31894774e556ddc1"
+        },
+        "frame": {
+          "wall_ms": 1796515199950,
+          "number": 1099511627776,
+          "clock": "synced",
+          "content": "camera"
+        },
+        "valid_for_ms": 6000
+      },
+      "detail": {
+        "links_configured": 20,
+        "links": [
+          {
+            "slot": 0,
+            "state": "registered_sending",
+            "tx_bps": 4000000000
+          },
+          {
+            "slot": 1,
+            "state": "registered_sending",
+            "tx_bps": 3999992081
+          },
+          {
+            "slot": 2,
+            "state": "registered_sending",
+            "tx_bps": 3999984162
+          },
+          {
+            "slot": 3,
+            "state": "registered_sending",
+            "tx_bps": 3999976243
+          },
+          {
+            "slot": 4,
+            "state": "registered_sending",
+            "tx_bps": 3999968324
+          },
+          {
+            "slot": 5,
+            "state": "registered_sending",
+            "tx_bps": 3999960405
+          },
+          {
+            "slot": 6,
+            "state": "registered_sending",
+            "tx_bps": 3999952486
+          },
+          {
+            "slot": 7,
+            "state": "registered_sending",
+            "tx_bps": 3999944567
+          },
+          {
+            "slot": 8,
+            "state": "registered_sending",
+            "tx_bps": 3999936648
+          },
+          {
+            "slot": 9,
+            "state": "registered_sending",
+            "tx_bps": 3999928729
+          },
+          {
+            "slot": 10,
+            "state": "registered_sending",
+            "tx_bps": 3999920810
+          },
+          {
+            "slot": 11,
+            "state": "registered_sending",
+            "tx_bps": 3999912891
+          },
+          {
+            "slot": 12,
+            "state": "registered_sending",
+            "tx_bps": 3999904972
+          },
+          {
+            "slot": 13,
+            "state": "registered_sending",
+            "tx_bps": 3999897053
+          },
+          {
+            "slot": 14,
+            "state": "registered_sending",
+            "tx_bps": 3999889134
+          }
+        ],
+        "links_complete": false,
+        "video_bps": 4294967295,
+        "encoder": {
+          "codec": "hevc",
+          "width": 3840,
+          "height": 2160,
+          "fps": [
+            60000,
+            1001
+          ],
+          "target_bps": 4294967295,
+          "gop_frames": 4294967295
+        },
+        "power": {
+          "source": "both",
+          "charge_pct": 100,
+          "charging": true
+        }
+      }
+    },
+    {
+      "id": "detail-omitted",
+      "kind": "detail",
+      "description": "An extension that cannot fit even with every link row dropped (a large key from a later draft): the whole x_ext_tx extension is left out and the timing tag is sent.",
+      "input": {
+        "timing": {
+          "v": 0,
+          "b": "31894774e556ddc1",
+          "f": 121,
+          "t": 1796515199967,
+          "ck": "s",
+          "c": "cam"
+        },
+        "snapshot": {
+          "configured_slots": [
+            0,
+            1
+          ],
+          "links": [
+            {
+              "slot": 0,
+              "state": 3,
+              "tx_bps": 1000000,
+              "age_ms": 0
+            },
+            {
+              "slot": 1,
+              "state": 3,
+              "tx_bps": 1000000,
+              "age_ms": 0
+            }
+          ],
+          "vb": null,
+          "encoder": null,
+          "power": null,
+          "power_age_ms": 0,
+          "extra": {
+            "zz": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+          }
+        }
+      },
+      "untrimmed_detail": {
+        "n": 2,
+        "l": [
+          [
+            0,
+            3,
+            1000000
+          ],
+          [
+            1,
+            3,
+            1000000
+          ]
+        ],
+        "zz": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      },
+      "outcome": "omitted",
+      "dropped_slots": [
+        1,
+        0
+      ],
+      "cbor_hex": "a66162703331383934373734653535366464633161636363616d6166187961741b000001a248a67bdf61760062636b6173",
+      "cbor_bytes": 49,
+      "cbor_limit": 240,
+      "nal": {
+        "h264": {
+          "hex": "0605418e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166187961741b00000301a248a67bdf61760062636b617380",
+          "codec": "h264",
+          "payload": 65,
+          "rbsp": 68,
+          "ep_bytes": 1,
+          "nal": 70,
+          "wire": 74,
+          "pre_ep_wire": 73,
+          "ep_positions": [
+            54
+          ],
+          "bin": {
+            "offset": 1317,
+            "length": 74,
+            "sha256": "22b1d61d37bce1cdb5b4ecd67a01f16397d89f7166eef7257ae354e5f1062179"
+          },
+          "limit": 132,
+          "within_limit": true,
+          "outcome": "omitted",
+          "trace": [
+            {
+              "rows": 2,
+              "cbor_bytes": 286,
+              "wire": 312,
+              "ep_bytes": 1,
+              "fits": false,
+              "action": "drop slot 1"
+            },
+            {
+              "rows": 1,
+              "cbor_bytes": 284,
+              "wire": 310,
+              "ep_bytes": 1,
+              "fits": false,
+              "action": "drop slot 0"
+            },
+            {
+              "rows": 0,
+              "cbor_bytes": 273,
+              "wire": 299,
+              "ep_bytes": 1,
+              "fits": false,
+              "action": "omit extension"
+            },
+            {
+              "rows": 0,
+              "cbor_bytes": 49,
+              "wire": 74,
+              "ep_bytes": 1,
+              "fits": true,
+              "action": "timing only"
+            }
+          ]
+        },
+        "hevc": {
+          "hex": "4e0105418e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166187961741b00000301a248a67bdf61760062636b617380",
+          "codec": "hevc",
+          "payload": 65,
+          "rbsp": 68,
+          "ep_bytes": 1,
+          "nal": 71,
+          "wire": 75,
+          "pre_ep_wire": 74,
+          "ep_positions": [
+            55
+          ],
+          "bin": {
+            "offset": 1391,
+            "length": 75,
+            "sha256": "3448e5f88e9c1784be927e62d4999d7837be4e6c7bef1bfa33fefeb46782c0c6"
+          },
+          "limit": 132,
+          "within_limit": true,
+          "outcome": "omitted",
+          "trace": [
+            {
+              "rows": 2,
+              "cbor_bytes": 286,
+              "wire": 313,
+              "ep_bytes": 1,
+              "fits": false,
+              "action": "drop slot 1"
+            },
+            {
+              "rows": 1,
+              "cbor_bytes": 284,
+              "wire": 311,
+              "ep_bytes": 1,
+              "fits": false,
+              "action": "drop slot 0"
+            },
+            {
+              "rows": 0,
+              "cbor_bytes": 273,
+              "wire": 300,
+              "ep_bytes": 1,
+              "fits": false,
+              "action": "omit extension"
+            },
+            {
+              "rows": 0,
+              "cbor_bytes": 49,
+              "wire": 75,
+              "ep_bytes": 1,
+              "fits": true,
+              "action": "timing only"
+            }
+          ]
+        }
+      },
+      "expanded": {
+        "via": "in-band",
+        "v": 0,
+        "source": {
+          "boot": "31894774e556ddc1"
+        },
+        "frame": {
+          "wall_ms": 1796515199967,
+          "number": 121,
+          "clock": "synced",
+          "content": "camera"
+        },
+        "valid_for_ms": 6000
+      },
+      "detail": null
+    },
+    {
+      "id": "detail-stale-samples",
+      "kind": "detail",
+      "description": "Link samples older than 2 s and power older than 5 s are left out; the configured slot without a row sets `more`.",
+      "input": {
+        "timing": {
+          "v": 0,
+          "b": "31894774e556ddc1",
+          "f": 122,
+          "t": 1796515199983,
+          "ck": "s",
+          "c": "cam"
+        },
+        "snapshot": {
+          "configured_slots": [
+            0,
+            1,
+            2
+          ],
+          "links": [
+            {
+              "slot": 0,
+              "state": 3,
+              "tx_bps": 900000,
+              "age_ms": 400
+            },
+            {
+              "slot": 1,
+              "state": 3,
+              "tx_bps": 800000,
+              "age_ms": 2001
+            },
+            {
+              "slot": 2,
+              "state": 3,
+              "tx_bps": 700000,
+              "age_ms": 2000
+            }
+          ],
+          "vb": null,
+          "encoder": null,
+          "power": [
+            2,
+            null,
+            null
+          ],
+          "power_age_ms": 5001,
+          "extra": {}
+        }
+      },
+      "untrimmed_detail": {
+        "n": 3,
+        "l": [
+          [
+            0,
+            3,
+            900000
+          ],
+          [
+            2,
+            3,
+            700000
+          ]
+        ],
+        "more": true
+      },
+      "outcome": "untrimmed",
+      "dropped_slots": [],
+      "cbor_hex": "a76162703331383934373734653535366464633161636363616d6166187a61741b000001a248a67bef61760062636b617368785f6578745f7478a3616c828300031a000dbba08302031a000aae60616e03646d6f7265f5",
+      "cbor_bytes": 87,
+      "cbor_limit": 240,
+      "nal": {
+        "h264": {
+          "hex": "0605678e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d6166187a61741b00000301a248a67bef61760062636b617368785f6578745f7478a3616c828300031a000dbba08302031a000aae60616e03646d6f7265f580",
+          "codec": "h264",
+          "payload": 103,
+          "rbsp": 106,
+          "ep_bytes": 1,
+          "nal": 108,
+          "wire": 112,
+          "pre_ep_wire": 111,
+          "ep_positions": [
+            54
+          ],
+          "bin": {
+            "offset": 1466,
+            "length": 112,
+            "sha256": "54fd71543f75cf312da30124b02349030c24b2217537ad23eadff40f0cb436f8"
+          },
+          "limit": 396,
+          "within_limit": true,
+          "outcome": "untrimmed",
+          "trace": [
+            {
+              "rows": 2,
+              "cbor_bytes": 87,
+              "wire": 112,
+              "ep_bytes": 1,
+              "fits": true,
+              "action": "fits"
+            }
+          ]
+        },
+        "hevc": {
+          "hex": "4e0105678e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d6166187a61741b00000301a248a67bef61760062636b617368785f6578745f7478a3616c828300031a000dbba08302031a000aae60616e03646d6f7265f580",
+          "codec": "hevc",
+          "payload": 103,
+          "rbsp": 106,
+          "ep_bytes": 1,
+          "nal": 109,
+          "wire": 113,
+          "pre_ep_wire": 112,
+          "ep_positions": [
+            55
+          ],
+          "bin": {
+            "offset": 1578,
+            "length": 113,
+            "sha256": "8105b984fc4400c2afa142c7d33f8ea4637974e95009e97d62ffaa6d3117741c"
+          },
+          "limit": 396,
+          "within_limit": true,
+          "outcome": "untrimmed",
+          "trace": [
+            {
+              "rows": 2,
+              "cbor_bytes": 87,
+              "wire": 113,
+              "ep_bytes": 1,
+              "fits": true,
+              "action": "fits"
+            }
+          ]
+        }
+      },
+      "expanded": {
+        "via": "in-band",
+        "v": 0,
+        "source": {
+          "boot": "31894774e556ddc1"
+        },
+        "frame": {
+          "wall_ms": 1796515199983,
+          "number": 122,
+          "clock": "synced",
+          "content": "camera"
+        },
+        "valid_for_ms": 6000
+      },
+      "detail": {
+        "links_configured": 3,
+        "links": [
+          {
+            "slot": 0,
+            "state": "registered_sending",
+            "tx_bps": 900000
+          },
+          {
+            "slot": 2,
+            "state": "registered_sending",
+            "tx_bps": 700000
+          }
+        ],
+        "links_complete": false
+      }
+    },
+    {
+      "id": "legacy136-basic",
+      "kind": "legacy136",
+      "description": "Moblin-layout time code at 12:34:56 and half a second, 60 fps.",
+      "input": {
+        "capture_s": "3592948193/2",
+        "fps": "60"
+      },
+      "t": 1796474096500,
+      "time_code": {
+        "hours": 12,
+        "minutes": 34,
+        "seconds": 56,
+        "n_frames": 30
+      },
+      "ffmpeg_timecode": "12:34:56:30",
+      "payload_hex": "6040f7113010",
+      "decoded": {
+        "hours": 12,
+        "minutes": 34,
+        "seconds": 56,
+        "n_frames": 30,
+        "full_timestamp": true,
+        "counting_type": 0,
+        "time_offset": 0
+      },
+      "nal": {
+        "hevc": {
+          "hex": "4e0188066040f711301080",
+          "codec": "hevc",
+          "payload": 6,
+          "rbsp": 9,
+          "ep_bytes": 0,
+          "nal": 11,
+          "wire": 15,
+          "pre_ep_wire": 15,
+          "ep_positions": [],
+          "bin": {
+            "offset": 1691,
+            "length": 15,
+            "sha256": "95d8b39d9da60fe69b705d3f55a1c6c507e591cf0924a16be8f6d158812afe0f"
+          },
+          "limit": 24,
+          "within_limit": true
+        }
+      }
+    },
+    {
+      "id": "legacy136-fine-vs-ms",
+      "kind": "legacy136",
+      "description": "Capture exactly on the 1/60 s frame boundary: t rounds down to .016 s, but n_frames comes from the finer timestamp and is 1, not floor(0.016 x 60) = 0.",
+      "input": {
+        "capture_s": "107790912001/60",
+        "fps": "60"
+      },
+      "t": 1796515200016,
+      "time_code": {
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0,
+        "n_frames": 1
+      },
+      "ffmpeg_timecode": "00:00:00:01",
+      "payload_hex": "604008000010",
+      "decoded": {
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0,
+        "n_frames": 1,
+        "full_timestamp": true,
+        "counting_type": 0,
+        "time_offset": 0
+      },
+      "nal": {
+        "hevc": {
+          "hex": "4e01880660400800001080",
+          "codec": "hevc",
+          "payload": 6,
+          "rbsp": 9,
+          "ep_bytes": 0,
+          "nal": 11,
+          "wire": 15,
+          "pre_ep_wire": 15,
+          "ep_positions": [],
+          "bin": {
+            "offset": 1706,
+            "length": 15,
+            "sha256": "9498a6c82718b21b14b94aa6e04d4e72d1220c32b82121208768daebbe823eac"
+          },
+          "limit": 24,
+          "within_limit": true
+        }
+      },
+      "n_frames_from_ms": 0
+    },
+    {
+      "id": "legacy136-ntsc",
+      "kind": "legacy136",
+      "description": "59.94 fps (60000/1001): n_frames = floor(0.999 x 59.94) = 59.",
+      "input": {
+        "capture_s": "1796515200999/1000",
+        "fps": "60000/1001"
+      },
+      "t": 1796515200999,
+      "time_code": {
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0,
+        "n_frames": 59
+      },
+      "ffmpeg_timecode": "00:00:00:59",
+      "payload_hex": "6041d8000010",
+      "decoded": {
+        "hours": 0,
+        "minutes": 0,
+        "seconds": 0,
+        "n_frames": 59,
+        "full_timestamp": true,
+        "counting_type": 0,
+        "time_offset": 0
+      },
+      "nal": {
+        "hevc": {
+          "hex": "4e0188066041d800001080",
+          "codec": "hevc",
+          "payload": 6,
+          "rbsp": 9,
+          "ep_bytes": 0,
+          "nal": 11,
+          "wire": 15,
+          "pre_ep_wire": 15,
+          "ep_positions": [],
+          "bin": {
+            "offset": 1721,
+            "length": 15,
+            "sha256": "98b1eb53558cfb199373f1503753c71649e643f712bbb0d9be5fd5b4ca3912e7"
+          },
+          "limit": 24,
+          "within_limit": true
+        }
+      }
+    },
+    {
+      "id": "bframe-reorder-h264",
+      "kind": "sequence",
+      "codec": "h264",
+      "description": "Decode order I P B b b P B b b. f counts in decode order; t follows the capture (presentation) time, so in PTS order t rises by 1/60 s while f jumps.",
+      "frames": [
+        {
+          "decode_index": 0,
+          "pts": 3000,
+          "dts": 0,
+          "b": "31894774e556ddc1",
+          "f": 0,
+          "capture_s": "1796511600",
+          "t": 1796511600000,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660061741b00000301a2486f8d8061760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 1736,
+              "length": 73,
+              "sha256": "20ca738f3686083aae3ab862f8deebdc6b98de898199926cf6fbe5a279f8c5dd"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": true,
+            "wall_ms": 1796511600000,
+            "number": 0,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 1,
+          "pts": 9000,
+          "dts": 1500,
+          "b": "31894774e556ddc1",
+          "f": 1,
+          "capture_s": "26947674001/15",
+          "t": 1796511600066,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660161741b00000301a2486f8dc261760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 1809,
+              "length": 73,
+              "sha256": "0c79b53f63a741e0929fcf4f45da140c1ecce20da3f6c02d6016ef905d3ee28d"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600066,
+            "number": 1,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 2,
+          "pts": 6000,
+          "dts": 3000,
+          "b": "31894774e556ddc1",
+          "f": 2,
+          "capture_s": "53895348001/30",
+          "t": 1796511600033,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660261741b00000301a2486f8da161760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 1882,
+              "length": 73,
+              "sha256": "ca6bf5c9d4fb1d701950202dde62e8e6399aeafc5e98b16ab782063bc73cd0af"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600033,
+            "number": 2,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 3,
+          "pts": 4500,
+          "dts": 4500,
+          "b": "31894774e556ddc1",
+          "f": 3,
+          "capture_s": "107790696001/60",
+          "t": 1796511600016,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660361741b00000301a2486f8d9061760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 1955,
+              "length": 73,
+              "sha256": "376004441acd298877d88a66ae22c689caba3a30436444982b04beb27677e19f"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600016,
+            "number": 3,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 4,
+          "pts": 7500,
+          "dts": 6000,
+          "b": "31894774e556ddc1",
+          "f": 4,
+          "capture_s": "35930232001/20",
+          "t": 1796511600050,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660461741b00000301a2486f8db261760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 2028,
+              "length": 73,
+              "sha256": "564427270f4ced426120e6f21e2dfcab4101321c84b479a36061e535169e7da6"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600050,
+            "number": 4,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 5,
+          "pts": 15000,
+          "dts": 7500,
+          "b": "31894774e556ddc1",
+          "f": 5,
+          "capture_s": "26947674002/15",
+          "t": 1796511600133,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660561741b00000301a2486f8e0561760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 2101,
+              "length": 73,
+              "sha256": "9e18dbbe50f142c3975398c7658a0caca1b334a7242e75f8509de7886ae24e87"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600133,
+            "number": 5,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 6,
+          "pts": 12000,
+          "dts": 9000,
+          "b": "31894774e556ddc1",
+          "f": 6,
+          "capture_s": "17965116001/10",
+          "t": 1796511600100,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660661741b00000301a2486f8de461760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 2174,
+              "length": 73,
+              "sha256": "ca0916bc3046331434d39d2a664c649a7d3607afae4082c055ed0cbb89eea919"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600100,
+            "number": 6,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 7,
+          "pts": 10500,
+          "dts": 10500,
+          "b": "31894774e556ddc1",
+          "f": 7,
+          "capture_s": "21558139201/12",
+          "t": 1796511600083,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660761741b00000301a2486f8dd361760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 2247,
+              "length": 73,
+              "sha256": "ea86db6c7e886c7cd0f41aa56ef5f71c76b8a5f3e60abb385cff5d53a770ebe1"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600083,
+            "number": 7,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 8,
+          "pts": 13500,
+          "dts": 12000,
+          "b": "31894774e556ddc1",
+          "f": 8,
+          "capture_s": "107790696007/60",
+          "t": 1796511600116,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660861741b00000301a2486f8df461760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 2320,
+              "length": 73,
+              "sha256": "c6179af70ec5f10b52aedf6df04d3a2da68a8668058ca3f6da314c29d27991e5"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600116,
+            "number": 8,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        }
+      ],
+      "presentation_order": [
+        {
+          "pts": 3000,
+          "f": 0,
+          "t": 1796511600000
+        },
+        {
+          "pts": 4500,
+          "f": 3,
+          "t": 1796511600016
+        },
+        {
+          "pts": 6000,
+          "f": 2,
+          "t": 1796511600033
+        },
+        {
+          "pts": 7500,
+          "f": 4,
+          "t": 1796511600050
+        },
+        {
+          "pts": 9000,
+          "f": 1,
+          "t": 1796511600066
+        },
+        {
+          "pts": 10500,
+          "f": 7,
+          "t": 1796511600083
+        },
+        {
+          "pts": 12000,
+          "f": 6,
+          "t": 1796511600100
+        },
+        {
+          "pts": 13500,
+          "f": 8,
+          "t": 1796511600116
+        },
+        {
+          "pts": 15000,
+          "f": 5,
+          "t": 1796511600133
+        }
+      ]
+    },
+    {
+      "id": "bframe-reorder-hevc",
+      "kind": "sequence",
+      "codec": "hevc",
+      "description": "Decode order I P B b b P B b b. f counts in decode order; t follows the capture (presentation) time, so in PTS order t rises by 1/60 s while f jumps.",
+      "frames": [
+        {
+          "decode_index": 0,
+          "pts": 3000,
+          "dts": 0,
+          "b": "31894774e556ddc1",
+          "f": 0,
+          "capture_s": "1796511600",
+          "t": 1796511600000,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660061741b00000301a2486f8d8061760062636b617380",
+            "codec": "hevc",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 2393,
+              "length": 74,
+              "sha256": "7dcc023fc6e818c4a7241e21f37c3a7826c539f82f6ee4de8394a2a69a635ff5"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            0,
+            0,
+            0
+          ],
+          "legacy136": {
+            "hex": "4e018806604000005c1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 2467,
+              "length": 15,
+              "sha256": "4441a9a8534f02304da073340c77751932df8a7a60a5557fce7beaedbc2b27b5"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": true,
+            "wall_ms": 1796511600000,
+            "number": 0,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 1,
+          "pts": 9000,
+          "dts": 1500,
+          "b": "31894774e556ddc1",
+          "f": 1,
+          "capture_s": "26947674001/15",
+          "t": 1796511600066,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660161741b00000301a2486f8dc261760062636b617380",
+            "codec": "hevc",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 2482,
+              "length": 74,
+              "sha256": "bb90b72d590aa5836713aa15ea233ee0dbae0a231eeeadce5f05a1c2652aed10"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            0,
+            0,
+            4
+          ],
+          "legacy136": {
+            "hex": "4e018806604020005c1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 2556,
+              "length": 15,
+              "sha256": "ab1a5405d8681c3aac452c6c41e73a9565ebe7a28242bce231adcfc398e35941"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600066,
+            "number": 1,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 2,
+          "pts": 6000,
+          "dts": 3000,
+          "b": "31894774e556ddc1",
+          "f": 2,
+          "capture_s": "53895348001/30",
+          "t": 1796511600033,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660261741b00000301a2486f8da161760062636b617380",
+            "codec": "hevc",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 2571,
+              "length": 74,
+              "sha256": "a2172b19463da72302e7bd1923e4172da454c06094e9bcd4d16d9ce130f699e8"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            0,
+            0,
+            2
+          ],
+          "legacy136": {
+            "hex": "4e018806604010005c1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 2645,
+              "length": 15,
+              "sha256": "7ba0fcf69787d0cf681728e59be9fe3bab21810c171a2cbffb910a5ff9cbfd96"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600033,
+            "number": 2,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 3,
+          "pts": 4500,
+          "dts": 4500,
+          "b": "31894774e556ddc1",
+          "f": 3,
+          "capture_s": "107790696001/60",
+          "t": 1796511600016,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660361741b00000301a2486f8d9061760062636b617380",
+            "codec": "hevc",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 2660,
+              "length": 74,
+              "sha256": "cc4bd1b92a9473cea55cf80946fb866a0837796dc3f131aefddc89706bebe08a"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            0,
+            0,
+            1
+          ],
+          "legacy136": {
+            "hex": "4e018806604008005c1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 2734,
+              "length": 15,
+              "sha256": "d238813c8990a4efc95a4a4c580d2663faf4ccc89de38d49a8b687dd2c627859"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600016,
+            "number": 3,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 4,
+          "pts": 7500,
+          "dts": 6000,
+          "b": "31894774e556ddc1",
+          "f": 4,
+          "capture_s": "35930232001/20",
+          "t": 1796511600050,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660461741b00000301a2486f8db261760062636b617380",
+            "codec": "hevc",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 2749,
+              "length": 74,
+              "sha256": "76056b4d577980e16154ced0e20ece12688b02bd2ffd9e82b3763be027736d8e"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            0,
+            0,
+            3
+          ],
+          "legacy136": {
+            "hex": "4e018806604018005c1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 2823,
+              "length": 15,
+              "sha256": "d05b47120cc7c8908d9699effb103689b77053669aca736224d1607643347d45"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600050,
+            "number": 4,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 5,
+          "pts": 15000,
+          "dts": 7500,
+          "b": "31894774e556ddc1",
+          "f": 5,
+          "capture_s": "26947674002/15",
+          "t": 1796511600133,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660561741b00000301a2486f8e0561760062636b617380",
+            "codec": "hevc",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 2838,
+              "length": 74,
+              "sha256": "e149089c4f5e56a5f0aab8f267c0736ef7bbc5a08149fe8920289c3e91075c86"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            0,
+            0,
+            8
+          ],
+          "legacy136": {
+            "hex": "4e018806604040005c1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 2912,
+              "length": 15,
+              "sha256": "e4d2881aaa5cf6a5152ceacfd61f70fa4bb0197881db6564252204ebe55e8919"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600133,
+            "number": 5,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 6,
+          "pts": 12000,
+          "dts": 9000,
+          "b": "31894774e556ddc1",
+          "f": 6,
+          "capture_s": "17965116001/10",
+          "t": 1796511600100,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660661741b00000301a2486f8de461760062636b617380",
+            "codec": "hevc",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 2927,
+              "length": 74,
+              "sha256": "aa92cf180b0184bbd289c1d57db9b28186f974137688dee9c233dc2ccc0a817f"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            0,
+            0,
+            6
+          ],
+          "legacy136": {
+            "hex": "4e018806604030005c1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 3001,
+              "length": 15,
+              "sha256": "7c4073a5252a102a75421f15f1d3a5e8a92ee4fc84f4d2eaafc54354c458410d"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600100,
+            "number": 6,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 7,
+          "pts": 10500,
+          "dts": 10500,
+          "b": "31894774e556ddc1",
+          "f": 7,
+          "capture_s": "21558139201/12",
+          "t": 1796511600083,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660761741b00000301a2486f8dd361760062636b617380",
+            "codec": "hevc",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 3016,
+              "length": 74,
+              "sha256": "3c33b07956730642123099cdd67f4d5dd838169b66fc03b9c5fd74d48a5dcc49"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            0,
+            0,
+            5
+          ],
+          "legacy136": {
+            "hex": "4e018806604028005c1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 3090,
+              "length": 15,
+              "sha256": "44d53cde11b87cb5798095cc39082a311a9915c96494e572498a3ce15539004f"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600083,
+            "number": 7,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 8,
+          "pts": 13500,
+          "dts": 12000,
+          "b": "31894774e556ddc1",
+          "f": 8,
+          "capture_s": "107790696007/60",
+          "t": 1796511600116,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660861741b00000301a2486f8df461760062636b617380",
+            "codec": "hevc",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 3105,
+              "length": 74,
+              "sha256": "73466548eeb10a6d0e84487a7d50c516cd8a17aa311e4f6215976a6e39d08a36"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            0,
+            0,
+            7
+          ],
+          "legacy136": {
+            "hex": "4e018806604038005c1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 3179,
+              "length": 15,
+              "sha256": "b1165414ebc71271d6cf32bdbcb2fbd16f0aa6309362cc1f1297aa390df69e86"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600116,
+            "number": 8,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        }
+      ],
+      "presentation_order": [
+        {
+          "pts": 3000,
+          "f": 0,
+          "t": 1796511600000
+        },
+        {
+          "pts": 4500,
+          "f": 3,
+          "t": 1796511600016
+        },
+        {
+          "pts": 6000,
+          "f": 2,
+          "t": 1796511600033
+        },
+        {
+          "pts": 7500,
+          "f": 4,
+          "t": 1796511600050
+        },
+        {
+          "pts": 9000,
+          "f": 1,
+          "t": 1796511600066
+        },
+        {
+          "pts": 10500,
+          "f": 7,
+          "t": 1796511600083
+        },
+        {
+          "pts": 12000,
+          "f": 6,
+          "t": 1796511600100
+        },
+        {
+          "pts": 13500,
+          "f": 8,
+          "t": 1796511600116
+        },
+        {
+          "pts": 15000,
+          "f": 5,
+          "t": 1796511600133
+        }
+      ]
+    },
+    {
+      "id": "midnight-rollover-hevc",
+      "kind": "sequence",
+      "codec": "hevc",
+      "description": "Seven frames across UTC midnight. t keeps counting; the time code wraps from 23:59:59 n=57 to 00:00:00 n=3. Read with a receive clock of 00:00:00.120 the next day, the closest-day rule puts the first three frames on the old day; a reader that uses its own current day puts them 24 h in the future.",
+      "frames": [
+        {
+          "decode_index": 0,
+          "pts": 3000,
+          "dts": 0,
+          "b": "31894774e556ddc1",
+          "f": 3000,
+          "capture_s": "35930303999/20",
+          "t": 1796515199950,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105428e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166190bb861741b00000301a248a67bce61760062636b617380",
+            "codec": "hevc",
+            "payload": 66,
+            "rbsp": 69,
+            "ep_bytes": 1,
+            "nal": 72,
+            "wire": 76,
+            "pre_ep_wire": 75,
+            "ep_positions": [
+              56
+            ],
+            "bin": {
+              "offset": 3194,
+              "length": 76,
+              "sha256": "fcbd08d1795819ec9a5996412ac10ced474d4fba0fec8aabaa5f7e994c088189"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            59,
+            59,
+            57
+          ],
+          "legacy136": {
+            "hex": "4e0188066041cf7ddc1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 3270,
+              "length": 15,
+              "sha256": "1640f32f8dab17179ee90081bc9c3a22965c7e2a64601bd9464d57eaeb9f5ef5"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": true,
+            "wall_ms": 1796515199950,
+            "number": 3000,
+            "detail_present": false,
+            "time_code_epoch_ms": 1796515199950.0,
+            "naive_reader_day_ms": 1796601599950.0,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 1,
+          "pts": 4500,
+          "dts": 1500,
+          "b": "31894774e556ddc1",
+          "f": 3001,
+          "capture_s": "53895455999/30",
+          "t": 1796515199966,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105428e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166190bb961741b00000301a248a67bde61760062636b617380",
+            "codec": "hevc",
+            "payload": 66,
+            "rbsp": 69,
+            "ep_bytes": 1,
+            "nal": 72,
+            "wire": 76,
+            "pre_ep_wire": 75,
+            "ep_positions": [
+              56
+            ],
+            "bin": {
+              "offset": 3285,
+              "length": 76,
+              "sha256": "a0de5df73f6ad3d33cbe06dcc87df8e842c4c9e27a99dcc44ef02bc754310ff5"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            59,
+            59,
+            58
+          ],
+          "legacy136": {
+            "hex": "4e0188066041d77ddc1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 3361,
+              "length": 15,
+              "sha256": "f0dc76c73c6c30b8d4f841f5caaec5662c57200b19e572042cb9b17abe54fa80"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796515199966,
+            "number": 3001,
+            "detail_present": false,
+            "time_code_epoch_ms": 1796515199966.6667,
+            "naive_reader_day_ms": 1796601599966.6667,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 2,
+          "pts": 6000,
+          "dts": 3000,
+          "b": "31894774e556ddc1",
+          "f": 3002,
+          "capture_s": "107790911999/60",
+          "t": 1796515199983,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105428e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166190bba61741b00000301a248a67bef61760062636b617380",
+            "codec": "hevc",
+            "payload": 66,
+            "rbsp": 69,
+            "ep_bytes": 1,
+            "nal": 72,
+            "wire": 76,
+            "pre_ep_wire": 75,
+            "ep_positions": [
+              56
+            ],
+            "bin": {
+              "offset": 3376,
+              "length": 76,
+              "sha256": "cf56b33f943572a991cff4e85a1b80358df540c7f4d4575ac119ebf12c238bc1"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            23,
+            59,
+            59,
+            59
+          ],
+          "legacy136": {
+            "hex": "4e0188066041df7ddc1080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 3452,
+              "length": 15,
+              "sha256": "0379960b5d59819f95fc05942cf3cb5a6b959d505f1133857d08e0f1b1adc7bb"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796515199983,
+            "number": 3002,
+            "detail_present": false,
+            "time_code_epoch_ms": 1796515199983.3333,
+            "naive_reader_day_ms": 1796601599983.3333,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 3,
+          "pts": 7500,
+          "dts": 4500,
+          "b": "31894774e556ddc1",
+          "f": 3003,
+          "capture_s": "1796515200",
+          "t": 1796515200000,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105428e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166190bbb61741b00000301a248a67c0061760062636b617380",
+            "codec": "hevc",
+            "payload": 66,
+            "rbsp": 69,
+            "ep_bytes": 1,
+            "nal": 72,
+            "wire": 76,
+            "pre_ep_wire": 75,
+            "ep_positions": [
+              56
+            ],
+            "bin": {
+              "offset": 3467,
+              "length": 76,
+              "sha256": "2437f0c7bfc055394e993844cf0c0ab29f4fd318f45385238e9026b49e95074f"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "legacy136": {
+            "hex": "4e0188066040000003001080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 1,
+            "nal": 12,
+            "wire": 16,
+            "pre_ep_wire": 15,
+            "ep_positions": [
+              8
+            ],
+            "bin": {
+              "offset": 3543,
+              "length": 16,
+              "sha256": "0bf5c1b6de82a57553db0e270bf5bae50c59825c5d5ac25f4fc7fbb7255d9e9f"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796515200000,
+            "number": 3003,
+            "detail_present": false,
+            "time_code_epoch_ms": 1796515200000.0,
+            "naive_reader_day_ms": 1796515200000.0,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 4,
+          "pts": 9000,
+          "dts": 6000,
+          "b": "31894774e556ddc1",
+          "f": 3004,
+          "capture_s": "107790912001/60",
+          "t": 1796515200016,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105428e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166190bbc61741b00000301a248a67c1061760062636b617380",
+            "codec": "hevc",
+            "payload": 66,
+            "rbsp": 69,
+            "ep_bytes": 1,
+            "nal": 72,
+            "wire": 76,
+            "pre_ep_wire": 75,
+            "ep_positions": [
+              56
+            ],
+            "bin": {
+              "offset": 3559,
+              "length": 76,
+              "sha256": "020447369ccb3182cf63200288d09874eaadd8640e8d68774432dffbceef872b"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "legacy136": {
+            "hex": "4e01880660400800001080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 3635,
+              "length": 15,
+              "sha256": "9498a6c82718b21b14b94aa6e04d4e72d1220c32b82121208768daebbe823eac"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796515200016,
+            "number": 3004,
+            "detail_present": false,
+            "time_code_epoch_ms": 1796515200016.6667,
+            "naive_reader_day_ms": 1796515200016.6667,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 5,
+          "pts": 10500,
+          "dts": 7500,
+          "b": "31894774e556ddc1",
+          "f": 3005,
+          "capture_s": "53895456001/30",
+          "t": 1796515200033,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105428e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166190bbd61741b00000301a248a67c2161760062636b617380",
+            "codec": "hevc",
+            "payload": 66,
+            "rbsp": 69,
+            "ep_bytes": 1,
+            "nal": 72,
+            "wire": 76,
+            "pre_ep_wire": 75,
+            "ep_positions": [
+              56
+            ],
+            "bin": {
+              "offset": 3650,
+              "length": 76,
+              "sha256": "da3ac437e5ff1ecc222849ef98837a043fbd937622cf90c03d560ae981dc04d3"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            0,
+            0,
+            0,
+            2
+          ],
+          "legacy136": {
+            "hex": "4e01880660401000001080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 3726,
+              "length": 15,
+              "sha256": "cef32e2fec99c6f16615a430d19fb7cc4a25014588cdcbaaf5ed4c0d8fb3ba29"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796515200033,
+            "number": 3005,
+            "detail_present": false,
+            "time_code_epoch_ms": 1796515200033.3333,
+            "naive_reader_day_ms": 1796515200033.3333,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 6,
+          "pts": 12000,
+          "dts": 9000,
+          "b": "31894774e556ddc1",
+          "f": 3006,
+          "capture_s": "35930304001/20",
+          "t": 1796515200050,
+          "kind": "timing",
+          "tag": {
+            "hex": "4e0105428e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166190bbe61741b00000301a248a67c3261760062636b617380",
+            "codec": "hevc",
+            "payload": 66,
+            "rbsp": 69,
+            "ep_bytes": 1,
+            "nal": 72,
+            "wire": 76,
+            "pre_ep_wire": 75,
+            "ep_positions": [
+              56
+            ],
+            "bin": {
+              "offset": 3741,
+              "length": 76,
+              "sha256": "9684c896908865d0c749e72032411eb24e194710cf7762467e5ef7a2454929a3"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "time_code": [
+            0,
+            0,
+            0,
+            3
+          ],
+          "legacy136": {
+            "hex": "4e01880660401800001080",
+            "codec": "hevc",
+            "payload": 6,
+            "rbsp": 9,
+            "ep_bytes": 0,
+            "nal": 11,
+            "wire": 15,
+            "pre_ep_wire": 15,
+            "ep_positions": [],
+            "bin": {
+              "offset": 3817,
+              "length": 15,
+              "sha256": "5a44770b18c57723886ba942872f0542a11af3f06bcc6dcecc6d2b9714507dcb"
+            },
+            "limit": 24,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796515200050,
+            "number": 3006,
+            "detail_present": false,
+            "time_code_epoch_ms": 1796515200050.0,
+            "naive_reader_day_ms": 1796515200050.0,
+            "errors": []
+          }
+        }
+      ],
+      "presentation_order": [
+        {
+          "pts": 3000,
+          "f": 3000,
+          "t": 1796515199950
+        },
+        {
+          "pts": 4500,
+          "f": 3001,
+          "t": 1796515199966
+        },
+        {
+          "pts": 6000,
+          "f": 3002,
+          "t": 1796515199983
+        },
+        {
+          "pts": 7500,
+          "f": 3003,
+          "t": 1796515200000
+        },
+        {
+          "pts": 9000,
+          "f": 3004,
+          "t": 1796515200016
+        },
+        {
+          "pts": 10500,
+          "f": 3005,
+          "t": 1796515200033
+        },
+        {
+          "pts": 12000,
+          "f": 3006,
+          "t": 1796515200050
+        }
+      ]
+    },
+    {
+      "id": "generation-change-h264",
+      "kind": "sequence",
+      "codec": "h264",
+      "description": "Encoder session replaced: b changes, f restarts at 0, and the reader drops the previous generation's detail.",
+      "frames": [
+        {
+          "decode_index": 0,
+          "pts": 3000,
+          "dts": 0,
+          "b": "31894774e556ddc1",
+          "f": 58,
+          "capture_s": "1796511600",
+          "t": 1796511600000,
+          "kind": "detail",
+          "tag": {
+            "hex": "06058c8e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d6166183a61741b00000301a2486f8d8061760062636b617368785f6578745f7478a561658702190780190438183c011a005b8d801878616c848300031a0025d7808301031a001d24f083020200830301f6616e04617083011857f46276621a0058af2080",
+            "codec": "h264",
+            "payload": 140,
+            "rbsp": 143,
+            "ep_bytes": 1,
+            "nal": 145,
+            "wire": 149,
+            "pre_ep_wire": 148,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 3832,
+              "length": 149,
+              "sha256": "3ca92da04abb2b3aba4cc23afa7c942fff9170718e8862d47ee5a1e01750a3bb"
+            },
+            "limit": 396,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": true,
+            "wall_ms": 1796511600000,
+            "number": 58,
+            "detail_present": true,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 1,
+          "pts": 4500,
+          "dts": 1500,
+          "b": "31894774e556ddc1",
+          "f": 59,
+          "capture_s": "107790696001/60",
+          "t": 1796511600016,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605418e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d6166183b61741b00000301a2486f8d9061760062636b617380",
+            "codec": "h264",
+            "payload": 65,
+            "rbsp": 68,
+            "ep_bytes": 1,
+            "nal": 70,
+            "wire": 74,
+            "pre_ep_wire": 73,
+            "ep_positions": [
+              54
+            ],
+            "bin": {
+              "offset": 3981,
+              "length": 74,
+              "sha256": "d421276d6322b93d9a2cfa07e021a44b3e6d95740418e2d2bcb1dd33cd547fbc"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 0,
+            "new_generation": false,
+            "wall_ms": 1796511600016,
+            "number": 59,
+            "detail_present": true,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 2,
+          "pts": 6000,
+          "dts": 3000,
+          "b": "4bb684884192b36b",
+          "f": 0,
+          "capture_s": "53895348001/30",
+          "t": 1796511600033,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703462623638343838343139326233366261636363616d61660061741b00000301a2486f8da161760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 4055,
+              "length": 73,
+              "sha256": "c07e747e68560a4131a568b39f920c224a06a0e08db5ca2eab162dd7d6dcd6af"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 1,
+            "new_generation": true,
+            "wall_ms": 1796511600033,
+            "number": 0,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        },
+        {
+          "decode_index": 3,
+          "pts": 7500,
+          "dts": 4500,
+          "b": "4bb684884192b36b",
+          "f": 1,
+          "capture_s": "35930232001/20",
+          "t": 1796511600050,
+          "kind": "timing",
+          "tag": {
+            "hex": "0605408e9bc50184474a47adc32e36cd0859f4a66162703462623638343838343139326233366261636363616d61660161741b00000301a2486f8db261760062636b617380",
+            "codec": "h264",
+            "payload": 64,
+            "rbsp": 67,
+            "ep_bytes": 1,
+            "nal": 69,
+            "wire": 73,
+            "pre_ep_wire": 72,
+            "ep_positions": [
+              53
+            ],
+            "bin": {
+              "offset": 4128,
+              "length": 73,
+              "sha256": "82262350d689f26a255286f6182a4a0f950bd69796137652e59396673c3a8a8d"
+            },
+            "limit": 132,
+            "within_limit": true
+          },
+          "read": {
+            "generation": 1,
+            "new_generation": false,
+            "wall_ms": 1796511600050,
+            "number": 1,
+            "detail_present": false,
+            "time_code_epoch_ms": null,
+            "naive_reader_day_ms": null,
+            "errors": []
+          }
+        }
+      ],
+      "presentation_order": [
+        {
+          "pts": 3000,
+          "f": 58,
+          "t": 1796511600000
+        },
+        {
+          "pts": 4500,
+          "f": 59,
+          "t": 1796511600016
+        },
+        {
+          "pts": 6000,
+          "f": 0,
+          "t": 1796511600033
+        },
+        {
+          "pts": 7500,
+          "f": 1,
+          "t": 1796511600050
+        }
+      ]
+    },
+    {
+      "id": "ep-adversarial-timing",
+      "kind": "timing",
+      "description": "Timing values chosen for zero runs: f = 2^56 and t = 2^32 encode as 1b 01 00 00 00 00 00 00 00 and 1b 00 00 00 01 00 00 00 00.",
+      "input": {
+        "v": 0,
+        "b": "31894774e556ddc1",
+        "f": 72057594037927936,
+        "t": 4294967296,
+        "ck": "s",
+        "c": "cam"
+      },
+      "cbor_hex": "a66162703331383934373734653535366464633161636363616d61661b010000000000000061741b000000010000000061760062636b6173",
+      "cbor_bytes": 56,
+      "cbor_limit": 64,
+      "reserve_wire": 132,
+      "nal": {
+        "h264": {
+          "hex": "0605488e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61661b010000030000030000030061741b0000030001000003000061760062636b617380",
+          "codec": "h264",
+          "payload": 72,
+          "rbsp": 75,
+          "ep_bytes": 5,
+          "nal": 81,
+          "wire": 85,
+          "pre_ep_wire": 80,
+          "ep_positions": [
+            51,
+            54,
+            57,
+            64,
+            69
+          ],
+          "bin": {
+            "offset": 4201,
+            "length": 85,
+            "sha256": "e6a3417bc8659e07c5a1231a44c1275df38cf8a11639c58668acb61b831b70bd"
+          },
+          "limit": 132,
+          "within_limit": true
+        },
+        "hevc": {
+          "hex": "4e0105488e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61661b010000030000030000030061741b0000030001000003000061760062636b617380",
+          "codec": "hevc",
+          "payload": 72,
+          "rbsp": 75,
+          "ep_bytes": 5,
+          "nal": 82,
+          "wire": 86,
+          "pre_ep_wire": 81,
+          "ep_positions": [
+            52,
+            55,
+            58,
+            65,
+            70
+          ],
+          "bin": {
+            "offset": 4286,
+            "length": 86,
+            "sha256": "4d968c4b2a6492bcba63417ecd1a6d599d596e637ccd75d20e0a236adaa618af"
+          },
+          "limit": 132,
+          "within_limit": true
+        }
+      },
+      "expanded": {
+        "via": "in-band",
+        "v": 0,
+        "source": {
+          "boot": "31894774e556ddc1"
+        },
+        "frame": {
+          "wall_ms": 4294967296,
+          "number": 72057594037927936,
+          "clock": "synced",
+          "content": "camera"
+        },
+        "valid_for_ms": 6000
+      }
+    },
+    {
+      "id": "ep-adversarial-detail",
+      "kind": "detail",
+      "description": "Detail values chosen to maximise emulation prevention (state 0, rates 2^24 = 1a 01 00 00 00). Escaping adds dozens of bytes; the tag still fits because the 240 B CBOR cap leaves room for the worst case.",
+      "input": {
+        "timing": {
+          "v": 0,
+          "b": "31894774e556ddc1",
+          "f": 72057594037927936,
+          "t": 4294967296,
+          "ck": "s",
+          "c": "cam"
+        },
+        "snapshot": {
+          "configured_slots": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ],
+          "links": [
+            {
+              "slot": 0,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 1,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 2,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 3,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 4,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 5,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 6,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 7,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 8,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 9,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 10,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 11,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 12,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 13,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 14,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            },
+            {
+              "slot": 15,
+              "state": 0,
+              "tx_bps": 16777216,
+              "age_ms": 0
+            }
+          ],
+          "vb": 16777216,
+          "encoder": [
+            1,
+            256,
+            256,
+            65536,
+            16777216,
+            16777216,
+            0
+          ],
+          "power": [
+            0,
+            0,
+            null
+          ],
+          "power_age_ms": 0,
+          "extra": {}
+        }
+      },
+      "untrimmed_detail": {
+        "n": 16,
+        "l": [
+          [
+            0,
+            0,
+            16777216
+          ],
+          [
+            1,
+            0,
+            16777216
+          ],
+          [
+            2,
+            0,
+            16777216
+          ],
+          [
+            3,
+            0,
+            16777216
+          ],
+          [
+            4,
+            0,
+            16777216
+          ],
+          [
+            5,
+            0,
+            16777216
+          ],
+          [
+            6,
+            0,
+            16777216
+          ],
+          [
+            7,
+            0,
+            16777216
+          ],
+          [
+            8,
+            0,
+            16777216
+          ],
+          [
+            9,
+            0,
+            16777216
+          ],
+          [
+            10,
+            0,
+            16777216
+          ],
+          [
+            11,
+            0,
+            16777216
+          ],
+          [
+            12,
+            0,
+            16777216
+          ],
+          [
+            13,
+            0,
+            16777216
+          ],
+          [
+            14,
+            0,
+            16777216
+          ],
+          [
+            15,
+            0,
+            16777216
+          ]
+        ],
+        "vb": 16777216,
+        "e": [
+          1,
+          256,
+          256,
+          65536,
+          16777216,
+          16777216,
+          0
+        ],
+        "p": [
+          0,
+          0,
+          null
+        ]
+      },
+      "outcome": "untrimmed",
+      "dropped_slots": [],
+      "cbor_hex": "a76162703331383934373734653535366464633161636363616d61661b010000000000000061741b000000010000000061760062636b617368785f6578745f7478a5616587011901001901001a000100001a010000001a0100000000616c908300001a010000008301001a010000008302001a010000008303001a010000008304001a010000008305001a010000008306001a010000008307001a010000008308001a010000008309001a01000000830a001a01000000830b001a01000000830c001a01000000830d001a01000000830e001a01000000830f001a01000000616e106170830000f66276621a01000000",
+      "cbor_bytes": 240,
+      "cbor_limit": 240,
+      "nal": {
+        "h264": {
+          "hex": "0605ff018e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d61661b010000030000030000030061741b0000030001000003000061760062636b617368785f6578745f7478a5616587011901001901001a000100001a01000003001a010000030000616c908300001a01000003008301001a01000003008302001a01000003008303001a01000003008304001a01000003008305001a01000003008306001a01000003008307001a01000003008308001a01000003008309001a0100000300830a001a0100000300830b001a0100000300830c001a0100000300830d001a0100000300830e001a0100000300830f001a0100000300616e106170830000f66276621a010000030080",
+          "codec": "h264",
+          "payload": 256,
+          "rbsp": 260,
+          "ep_bytes": 24,
+          "nal": 285,
+          "wire": 289,
+          "pre_ep_wire": 265,
+          "ep_positions": [
+            52,
+            55,
+            58,
+            65,
+            70,
+            110,
+            116,
+            129,
+            138,
+            147,
+            156,
+            165,
+            174,
+            183,
+            192,
+            201,
+            210,
+            219,
+            228,
+            237,
+            246,
+            255,
+            264,
+            282
+          ],
+          "bin": {
+            "offset": 4372,
+            "length": 289,
+            "sha256": "081ec0fcc22baf047b04c697b6345b068748d1507ee36e2529983a0d45dc1f16"
+          },
+          "limit": 396,
+          "within_limit": true,
+          "outcome": "untrimmed",
+          "trace": [
+            {
+              "rows": 16,
+              "cbor_bytes": 240,
+              "wire": 289,
+              "ep_bytes": 24,
+              "fits": true,
+              "action": "fits"
+            }
+          ]
+        },
+        "hevc": {
+          "hex": "4e0105ff018e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d61661b010000030000030000030061741b0000030001000003000061760062636b617368785f6578745f7478a5616587011901001901001a000100001a01000003001a010000030000616c908300001a01000003008301001a01000003008302001a01000003008303001a01000003008304001a01000003008305001a01000003008306001a01000003008307001a01000003008308001a01000003008309001a0100000300830a001a0100000300830b001a0100000300830c001a0100000300830d001a0100000300830e001a0100000300830f001a0100000300616e106170830000f66276621a010000030080",
+          "codec": "hevc",
+          "payload": 256,
+          "rbsp": 260,
+          "ep_bytes": 24,
+          "nal": 286,
+          "wire": 290,
+          "pre_ep_wire": 266,
+          "ep_positions": [
+            53,
+            56,
+            59,
+            66,
+            71,
+            111,
+            117,
+            130,
+            139,
+            148,
+            157,
+            166,
+            175,
+            184,
+            193,
+            202,
+            211,
+            220,
+            229,
+            238,
+            247,
+            256,
+            265,
+            283
+          ],
+          "bin": {
+            "offset": 4661,
+            "length": 290,
+            "sha256": "28585964e6a0fe3880bafb6b11c118df496846a9660ec02b3b6aebcdd1563d3b"
+          },
+          "limit": 396,
+          "within_limit": true,
+          "outcome": "untrimmed",
+          "trace": [
+            {
+              "rows": 16,
+              "cbor_bytes": 240,
+              "wire": 290,
+              "ep_bytes": 24,
+              "fits": true,
+              "action": "fits"
+            }
+          ]
+        }
+      },
+      "expanded": {
+        "via": "in-band",
+        "v": 0,
+        "source": {
+          "boot": "31894774e556ddc1"
+        },
+        "frame": {
+          "wall_ms": 4294967296,
+          "number": 72057594037927936,
+          "clock": "synced",
+          "content": "camera"
+        },
+        "valid_for_ms": 6000
+      },
+      "detail": {
+        "links_configured": 16,
+        "links": [
+          {
+            "slot": 0,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 1,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 2,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 3,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 4,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 5,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 6,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 7,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 8,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 9,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 10,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 11,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 12,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 13,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 14,
+            "state": "unknown",
+            "tx_bps": 16777216
+          },
+          {
+            "slot": 15,
+            "state": "unknown",
+            "tx_bps": 16777216
+          }
+        ],
+        "links_complete": true,
+        "video_bps": 16777216,
+        "encoder": {
+          "codec": "h264",
+          "width": 256,
+          "height": 256,
+          "fps": [
+            65536,
+            16777216
+          ],
+          "target_bps": 16777216,
+          "gop_frames": 0
+        },
+        "power": {
+          "source": "unknown",
+          "charge_pct": 0,
+          "charging": null
+        }
+      }
+    },
+    {
+      "id": "ep-worst-zeros-256",
+      "kind": "adversarial",
+      "description": "Byte-level stress: UUID + 240 zero bytes, the most escape bytes a 256 B payload can get. Stays within 396 B.",
+      "body_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "body_bytes": 240,
+      "expect": "fits",
+      "nal": {
+        "h264": {
+          "hex": "0605ff018e9bc50184474a47adc32e36cd0859f4000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000080",
+          "codec": "h264",
+          "payload": 256,
+          "rbsp": 260,
+          "ep_bytes": 119,
+          "nal": 380,
+          "wire": 384,
+          "pre_ep_wire": 265,
+          "ep_positions": [
+            22,
+            25,
+            28,
+            31,
+            34,
+            37,
+            40,
+            43,
+            46,
+            49,
+            52,
+            55,
+            58,
+            61,
+            64,
+            67,
+            70,
+            73,
+            76,
+            79,
+            82,
+            85,
+            88,
+            91,
+            94,
+            97,
+            100,
+            103,
+            106,
+            109,
+            112,
+            115,
+            118,
+            121,
+            124,
+            127,
+            130,
+            133,
+            136,
+            139,
+            142,
+            145,
+            148,
+            151,
+            154,
+            157,
+            160,
+            163,
+            166,
+            169,
+            172,
+            175,
+            178,
+            181,
+            184,
+            187,
+            190,
+            193,
+            196,
+            199,
+            202,
+            205,
+            208,
+            211,
+            214,
+            217,
+            220,
+            223,
+            226,
+            229,
+            232,
+            235,
+            238,
+            241,
+            244,
+            247,
+            250,
+            253,
+            256,
+            259,
+            262,
+            265,
+            268,
+            271,
+            274,
+            277,
+            280,
+            283,
+            286,
+            289,
+            292,
+            295,
+            298,
+            301,
+            304,
+            307,
+            310,
+            313,
+            316,
+            319,
+            322,
+            325,
+            328,
+            331,
+            334,
+            337,
+            340,
+            343,
+            346,
+            349,
+            352,
+            355,
+            358,
+            361,
+            364,
+            367,
+            370,
+            373,
+            376
+          ],
+          "bin": {
+            "offset": 4951,
+            "length": 384,
+            "sha256": "2f7dbeba133289ada03acc2f36480c2daad1185654fac1ebb71c7f7e9168e8c3"
+          },
+          "limit": 396,
+          "within_limit": true
+        },
+        "hevc": {
+          "hex": "4e0105ff018e9bc50184474a47adc32e36cd0859f4000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000080",
+          "codec": "hevc",
+          "payload": 256,
+          "rbsp": 260,
+          "ep_bytes": 119,
+          "nal": 381,
+          "wire": 385,
+          "pre_ep_wire": 266,
+          "ep_positions": [
+            23,
+            26,
+            29,
+            32,
+            35,
+            38,
+            41,
+            44,
+            47,
+            50,
+            53,
+            56,
+            59,
+            62,
+            65,
+            68,
+            71,
+            74,
+            77,
+            80,
+            83,
+            86,
+            89,
+            92,
+            95,
+            98,
+            101,
+            104,
+            107,
+            110,
+            113,
+            116,
+            119,
+            122,
+            125,
+            128,
+            131,
+            134,
+            137,
+            140,
+            143,
+            146,
+            149,
+            152,
+            155,
+            158,
+            161,
+            164,
+            167,
+            170,
+            173,
+            176,
+            179,
+            182,
+            185,
+            188,
+            191,
+            194,
+            197,
+            200,
+            203,
+            206,
+            209,
+            212,
+            215,
+            218,
+            221,
+            224,
+            227,
+            230,
+            233,
+            236,
+            239,
+            242,
+            245,
+            248,
+            251,
+            254,
+            257,
+            260,
+            263,
+            266,
+            269,
+            272,
+            275,
+            278,
+            281,
+            284,
+            287,
+            290,
+            293,
+            296,
+            299,
+            302,
+            305,
+            308,
+            311,
+            314,
+            317,
+            320,
+            323,
+            326,
+            329,
+            332,
+            335,
+            338,
+            341,
+            344,
+            347,
+            350,
+            353,
+            356,
+            359,
+            362,
+            365,
+            368,
+            371,
+            374,
+            377
+          ],
+          "bin": {
+            "offset": 5335,
+            "length": 385,
+            "sha256": "1ccafaf76f4daaa4cac53432bc9e95992fa87dffd160c7a48129e356940b2187"
+          },
+          "limit": 396,
+          "within_limit": true
+        }
+      },
+      "naive_pre_ep_check": {
+        "h264": true,
+        "hevc": true
+      }
+    },
+    {
+      "id": "ep-pattern-00000x",
+      "kind": "adversarial",
+      "description": "Byte-level stress: UUID + 240 B of repeating 00 00 00, 00 00 01, 00 00 02, 00 00 03.",
+      "body_hex": "000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003000000000001000002000003",
+      "body_bytes": 240,
+      "expect": "fits",
+      "nal": {
+        "h264": {
+          "hex": "0605ff018e9bc50184474a47adc32e36cd0859f4000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030380",
+          "codec": "h264",
+          "payload": 256,
+          "rbsp": 260,
+          "ep_bytes": 80,
+          "nal": 341,
+          "wire": 345,
+          "pre_ep_wire": 265,
+          "ep_positions": [
+            22,
+            25,
+            30,
+            34,
+            38,
+            41,
+            46,
+            50,
+            54,
+            57,
+            62,
+            66,
+            70,
+            73,
+            78,
+            82,
+            86,
+            89,
+            94,
+            98,
+            102,
+            105,
+            110,
+            114,
+            118,
+            121,
+            126,
+            130,
+            134,
+            137,
+            142,
+            146,
+            150,
+            153,
+            158,
+            162,
+            166,
+            169,
+            174,
+            178,
+            182,
+            185,
+            190,
+            194,
+            198,
+            201,
+            206,
+            210,
+            214,
+            217,
+            222,
+            226,
+            230,
+            233,
+            238,
+            242,
+            246,
+            249,
+            254,
+            258,
+            262,
+            265,
+            270,
+            274,
+            278,
+            281,
+            286,
+            290,
+            294,
+            297,
+            302,
+            306,
+            310,
+            313,
+            318,
+            322,
+            326,
+            329,
+            334,
+            338
+          ],
+          "bin": {
+            "offset": 5720,
+            "length": 345,
+            "sha256": "406808c6563a628a3af19aba38cf8f632342d38f4175bae7da4312acf653be12"
+          },
+          "limit": 396,
+          "within_limit": true
+        },
+        "hevc": {
+          "hex": "4e0105ff018e9bc50184474a47adc32e36cd0859f4000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030300000300000300010000030200000303000003000003000100000302000003030000030000030001000003020000030380",
+          "codec": "hevc",
+          "payload": 256,
+          "rbsp": 260,
+          "ep_bytes": 80,
+          "nal": 342,
+          "wire": 346,
+          "pre_ep_wire": 266,
+          "ep_positions": [
+            23,
+            26,
+            31,
+            35,
+            39,
+            42,
+            47,
+            51,
+            55,
+            58,
+            63,
+            67,
+            71,
+            74,
+            79,
+            83,
+            87,
+            90,
+            95,
+            99,
+            103,
+            106,
+            111,
+            115,
+            119,
+            122,
+            127,
+            131,
+            135,
+            138,
+            143,
+            147,
+            151,
+            154,
+            159,
+            163,
+            167,
+            170,
+            175,
+            179,
+            183,
+            186,
+            191,
+            195,
+            199,
+            202,
+            207,
+            211,
+            215,
+            218,
+            223,
+            227,
+            231,
+            234,
+            239,
+            243,
+            247,
+            250,
+            255,
+            259,
+            263,
+            266,
+            271,
+            275,
+            279,
+            282,
+            287,
+            291,
+            295,
+            298,
+            303,
+            307,
+            311,
+            314,
+            319,
+            323,
+            327,
+            330,
+            335,
+            339
+          ],
+          "bin": {
+            "offset": 6065,
+            "length": 346,
+            "sha256": "a6f1a0bbbd8283418c26ba3478fd4cb194e85dd23a11c6ac839a48a55ba43b4a"
+          },
+          "limit": 396,
+          "within_limit": true
+        }
+      },
+      "naive_pre_ep_check": {
+        "h264": true,
+        "hevc": true
+      }
+    },
+    {
+      "id": "ep-naive-overflow",
+      "kind": "adversarial",
+      "description": "Why the budget is checked after escaping: UUID + 300 zero bytes is a 326 B HEVC SEI (325 B on H.264) before escaping and would pass a pre-escape check against 396 B, but is 475 B (474 B) on the wire after escaping.",
+      "body_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "body_bytes": 300,
+      "expect": "exceeds",
+      "nal": {
+        "h264": {
+          "hex": "0605ff3d8e9bc50184474a47adc32e36cd0859f4000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000080",
+          "codec": "h264",
+          "payload": 316,
+          "rbsp": 320,
+          "ep_bytes": 149,
+          "nal": 470,
+          "wire": 474,
+          "pre_ep_wire": 325,
+          "ep_positions": [
+            22,
+            25,
+            28,
+            31,
+            34,
+            37,
+            40,
+            43,
+            46,
+            49,
+            52,
+            55,
+            58,
+            61,
+            64,
+            67,
+            70,
+            73,
+            76,
+            79,
+            82,
+            85,
+            88,
+            91,
+            94,
+            97,
+            100,
+            103,
+            106,
+            109,
+            112,
+            115,
+            118,
+            121,
+            124,
+            127,
+            130,
+            133,
+            136,
+            139,
+            142,
+            145,
+            148,
+            151,
+            154,
+            157,
+            160,
+            163,
+            166,
+            169,
+            172,
+            175,
+            178,
+            181,
+            184,
+            187,
+            190,
+            193,
+            196,
+            199,
+            202,
+            205,
+            208,
+            211,
+            214,
+            217,
+            220,
+            223,
+            226,
+            229,
+            232,
+            235,
+            238,
+            241,
+            244,
+            247,
+            250,
+            253,
+            256,
+            259,
+            262,
+            265,
+            268,
+            271,
+            274,
+            277,
+            280,
+            283,
+            286,
+            289,
+            292,
+            295,
+            298,
+            301,
+            304,
+            307,
+            310,
+            313,
+            316,
+            319,
+            322,
+            325,
+            328,
+            331,
+            334,
+            337,
+            340,
+            343,
+            346,
+            349,
+            352,
+            355,
+            358,
+            361,
+            364,
+            367,
+            370,
+            373,
+            376,
+            379,
+            382,
+            385,
+            388,
+            391,
+            394,
+            397,
+            400,
+            403,
+            406,
+            409,
+            412,
+            415,
+            418,
+            421,
+            424,
+            427,
+            430,
+            433,
+            436,
+            439,
+            442,
+            445,
+            448,
+            451,
+            454,
+            457,
+            460,
+            463,
+            466
+          ],
+          "bin": {
+            "offset": 6411,
+            "length": 474,
+            "sha256": "9358db3d85507ec1cdbff3bf355e27286e538c178f7cf09fe30f374d28ebcbf1"
+          },
+          "limit": 396,
+          "within_limit": false
+        },
+        "hevc": {
+          "hex": "4e0105ff3d8e9bc50184474a47adc32e36cd0859f4000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000003000080",
+          "codec": "hevc",
+          "payload": 316,
+          "rbsp": 320,
+          "ep_bytes": 149,
+          "nal": 471,
+          "wire": 475,
+          "pre_ep_wire": 326,
+          "ep_positions": [
+            23,
+            26,
+            29,
+            32,
+            35,
+            38,
+            41,
+            44,
+            47,
+            50,
+            53,
+            56,
+            59,
+            62,
+            65,
+            68,
+            71,
+            74,
+            77,
+            80,
+            83,
+            86,
+            89,
+            92,
+            95,
+            98,
+            101,
+            104,
+            107,
+            110,
+            113,
+            116,
+            119,
+            122,
+            125,
+            128,
+            131,
+            134,
+            137,
+            140,
+            143,
+            146,
+            149,
+            152,
+            155,
+            158,
+            161,
+            164,
+            167,
+            170,
+            173,
+            176,
+            179,
+            182,
+            185,
+            188,
+            191,
+            194,
+            197,
+            200,
+            203,
+            206,
+            209,
+            212,
+            215,
+            218,
+            221,
+            224,
+            227,
+            230,
+            233,
+            236,
+            239,
+            242,
+            245,
+            248,
+            251,
+            254,
+            257,
+            260,
+            263,
+            266,
+            269,
+            272,
+            275,
+            278,
+            281,
+            284,
+            287,
+            290,
+            293,
+            296,
+            299,
+            302,
+            305,
+            308,
+            311,
+            314,
+            317,
+            320,
+            323,
+            326,
+            329,
+            332,
+            335,
+            338,
+            341,
+            344,
+            347,
+            350,
+            353,
+            356,
+            359,
+            362,
+            365,
+            368,
+            371,
+            374,
+            377,
+            380,
+            383,
+            386,
+            389,
+            392,
+            395,
+            398,
+            401,
+            404,
+            407,
+            410,
+            413,
+            416,
+            419,
+            422,
+            425,
+            428,
+            431,
+            434,
+            437,
+            440,
+            443,
+            446,
+            449,
+            452,
+            455,
+            458,
+            461,
+            464,
+            467
+          ],
+          "bin": {
+            "offset": 6885,
+            "length": 475,
+            "sha256": "09f79dc87ce9b6493dd89cca0b1a24a4994adb27e5a14d321794a4e598b8a835"
+          },
+          "limit": 396,
+          "within_limit": false
+        }
+      },
+      "naive_pre_ep_check": {
+        "h264": true,
+        "hevc": true
+      }
+    },
+    {
+      "id": "reader-duplicate-key",
+      "kind": "reader",
+      "codec": "h264",
+      "description": "A map with `v` twice is rejected as a whole.",
+      "au_hex": "000000010605388e9bc50184474a47adc32e36cd0859f4a56162703331383934373734653535366464633161660761741b00000301a248a67bce6176006176008000000001018880",
+      "expect": {
+        "tagged": false
+      },
+      "observed": {
+        "tagged": false,
+        "detail_present": false,
+        "detail_error": false,
+        "errors": [
+          "tag rejected: duplicate map key 'v'"
+        ]
+      }
+    },
+    {
+      "id": "reader-malformed-detail-keeps-timing",
+      "kind": "reader",
+      "codec": "hevc",
+      "description": "Link state 9 is invalid: the detail is discarded, the timing is kept.",
+      "au_hex": "000000014e0105528e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d61660761741b00000301a248a67bce61760062636b617368785f6578745f7478a1616c818300091864800000000102018880",
+      "expect": {
+        "tagged": true,
+        "detail_present": false,
+        "detail_error": true
+      },
+      "observed": {
+        "tagged": true,
+        "detail_present": false,
+        "detail_error": true,
+        "errors": []
+      }
+    },
+    {
+      "id": "reader-oversize",
+      "kind": "reader",
+      "codec": "h264",
+      "description": "UUID + CBOR over 256 B is rejected even when the CBOR is valid.",
+      "au_hex": "000000010605ff048e9bc50184474a47adc32e36cd0859f4a76162703331383934373734653535366464633161636363616d61660761741b00000301a248a67bce61760062636b6173627a7a78be787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878787878788000000001018880",
+      "expect": {
+        "tagged": false
+      },
+      "observed": {
+        "tagged": false,
+        "detail_present": false,
+        "detail_error": false,
+        "errors": [
+          "NAL 0: oversize tag (259 B > 256 B)"
+        ]
+      }
+    },
+    {
+      "id": "reader-unknown-uuid",
+      "kind": "reader",
+      "codec": "h264",
+      "description": "A different UUID is somebody else's data and is skipped.",
+      "au_hex": "00000001060540000102030405060708090a0b0c0d0e0fa66162703331383934373734653535366464633161636363616d61660761741b00000301a248a67bce61760062636b61738000000001018880",
+      "expect": {
+        "tagged": false,
+        "errors": []
+      },
+      "observed": {
+        "tagged": false,
+        "detail_present": false,
+        "detail_error": false,
+        "errors": []
+      }
+    },
+    {
+      "id": "reader-conflicting-tags",
+      "kind": "reader",
+      "codec": "hevc",
+      "description": "Two different tags on one AU: the AU counts as untagged.",
+      "au_hex": "000000014e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660761741b00000301a248a67bce61760062636b617380000000014e0105408e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660861741b00000301a248a67bce61760062636b6173800000000102018880",
+      "expect": {
+        "tagged": false,
+        "errors": [
+          "conflicting tags on one AU"
+        ]
+      },
+      "observed": {
+        "tagged": false,
+        "detail_present": false,
+        "detail_error": false,
+        "errors": [
+          "conflicting tags on one AU"
+        ]
+      }
+    },
+    {
+      "id": "reader-truncated-size",
+      "kind": "reader",
+      "codec": "h264",
+      "description": "An SEI size that runs past the NAL is rejected.",
+      "au_hex": "000000010605c88e9bc50184474a47adc32e36cd0859f4a66162703331383934373734653535366464633161636363616d61660761741b00000301a248a67bce61760062636b61738000000001018880",
+      "expect": {
+        "tagged": false
+      },
+      "observed": {
+        "tagged": false,
+        "detail_present": false,
+        "detail_error": false,
+        "errors": [
+          "NAL 0: payload size 200 runs past the NAL (65 bytes left)"
+        ]
+      }
+    }
+  ]
+}
