@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<?xml-stylesheet type="text/xsl" href="stat.xsl" ?>
+<rtmp>
+<nginx_version>1.24.0</nginx_version>
+<nginx_rtmp_version>1.1.4</nginx_rtmp_version>
+<compiler>gcc 12.2.0 (Debian 12.2.0-14) </compiler>
+<built>Jun 10 2026 08:12:41</built>
+<pid>731</pid>
+<uptime>87634</uptime>
+<naccepted>42</naccepted>
+<bw_in>4721880</bw_in>
+<bytes_in>912345678</bytes_in>
+<bw_out>4712440</bw_out>
+<bytes_out>1203456789</bytes_out>
+<server>
+<application>
+<name>publish</name>
+<live>
+<stream>
+<name>live</name>
+<time>754210</time>
+<bw_in>4721880</bw_in>
+<bytes_in>441022931</bytes_in>
+<bw_out>4712440</bw_out>
+<bytes_out>440187220</bytes_out>
+<bw_audio>128472</bw_audio>
+<bw_video>4593408</bw_video>
+<bw_data>0</bw_data>
+<client><id>101</id><address>198.51.100.17</address><port>51723</port><time>754390</time><flashver>FMLE/3.0 (compatible; FMSc/1.0)</flashver><bytes_in>441023931</bytes_in><bytes_out>3412</bytes_out><dropped>0</dropped><avsync>-15</avsync><timestamp>754170</timestamp><publishing/><active/></client>
+<client><id>107</id><address>127.0.0.1</address><port>40112</port><time>601022</time><flashver>LNX 9,0,124,2</flashver><bytes_in>3511</bytes_in><bytes_out>440187220</bytes_out><dropped>0</dropped><avsync>-15</avsync><timestamp>754170</timestamp><active/></client>
+<meta><video><width>1920</width><height>1080</height><frame_rate>29.970</frame_rate><codec>H264</codec><profile>High</profile><compat>0</compat><level>4.1</level></video><audio><codec>AAC</codec><profile>LC</profile><channels>2</channels><sample_rate>48000</sample_rate></audio></meta>
+<nclients>2</nclients>
+<publishing/>
+<active/>
+</stream>
+<nclients>2</nclients>
+</live>
+</application>
+<application>
+<name>play</name>
+<live>
+<stream>
+<name>live_8f3a2c9e1d</name>
+<time>12000</time>
+<bw_in>0</bw_in>
+<bytes_in>0</bytes_in>
+<bw_out>0</bw_out>
+<bytes_out>0</bytes_out>
+<bw_audio>0</bw_audio>
+<bw_video>0</bw_video>
+<client><id>109</id><address>192.0.2.80</address><time>12000</time><flashver>LNX 9,0,124,2</flashver><dropped>0</dropped><avsync>0</avsync><timestamp>0</timestamp></client>
+<nclients>1</nclients>
+</stream>
+<nclients>1</nclients>
+</live>
+</application>
+</server>
+</rtmp>

@@ -1,0 +1,22 @@
+{
+  "pageCount": 1,
+  "itemCount": 1,
+  "items": [
+    {
+      "id": "9b2f6c1e-0d4a-4f7b-8e3c-5a1d2b9c7e40", "created": "2026-11-14T20:58:40.902Z", "remoteAddr": "203.0.113.24:50412",
+      "state": "publish", "path": "feed1", "query": "",
+      "packetsSent": 8711, "packetsReceived": 556112, "packetsReceivedBelated": 12, "packetsSentUnique": 8711,
+      "packetsReceivedUnique": 555890, "packetsSendLoss": 0, "packetsReceivedLoss": 1204, "packetsRetrans": 0,
+      "packetsReceivedRetrans": 222, "packetsSentACK": 8711, "packetsReceivedACK": 0, "packetsSentNAK": 988,
+      "packetsReceivedNAK": 0, "packetsSentKM": 0, "packetsReceivedKM": 0, "usSndDuration": 0, "packetsSendDrop": 0,
+      "packetsReceivedDrop": 31, "packetsReceivedUndecrypt": 0, "bytesSent": 383284, "bytesReceived": 731845120,
+      "bytesReceivedBelated": 15792, "bytesSentUnique": 383284, "bytesReceivedUnique": 731552968, "bytesReceivedLoss": 1584464,
+      "bytesRetrans": 0, "bytesReceivedRetrans": 292152, "bytesSendDrop": 0, "bytesReceivedDrop": 40796, "bytesReceivedUndecrypt": 0,
+      "usPacketsSendPeriod": 10.967, "packetsFlowWindow": 25600, "packetsFlightSize": 0, "msRTT": 61.38, "mbpsSendRate": 0,
+      "mbpsReceiveRate": 4.912, "mbpsLinkCapacity": 31.7, "bytesAvailSendBuf": 12288000, "bytesAvailReceiveBuf": 11520000,
+      "mbpsMaxBW": 1000, "byteMSS": 1500, "packetsSendBuf": 0, "bytesSendBuf": 0, "msSendBuf": 0, "msSendTsbPdDelay": 120,
+      "packetsReceiveBuf": 931, "bytesReceiveBuf": 1225196, "msReceiveBuf": 1904, "msReceiveTsbPdDelay": 2000,
+      "packetsReorderTolerance": 0, "packetsReceivedAvgBelatedTime": 0, "packetsSendLossRate": 0, "packetsReceivedLossRate": 0.216
+    }
+  ]
+}

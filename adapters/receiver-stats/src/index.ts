@@ -1,0 +1,22 @@
+// Library entry: adapters, the synthesizer, replay and the bridge.
+export { CODE, EVIDENCE, FAILURES, OWNER, RECEIVER_FIELD, RECEIVER_NAMES, RECEIVERS, SUBJECT } from "./codes.js";
+export type { Failure, LampCode, ReceiverKind } from "./codes.js";
+export { SlsAdapter, parseSlsStats } from "./receivers/sls.js";
+export { MediaMtxAdapter, PATHS_LIST, SRT_CONNS_LIST } from "./receivers/mediamtx.js";
+export { NginxAdapter, parseNginxStat } from "./receivers/nginx.js";
+export { parseXml } from "./receivers/xml.js";
+export { PayloadError, selectStream } from "./receivers/types.js";
+export type { Fetched, Instant, PollResult, PublisherStats, ReceiverAdapter, ReceiverSample } from "./receivers/types.js";
+export { DEFAULT_THRESHOLDS, Synthesizer } from "./synth.js";
+export type { SamplePoint, StepResult, SynthOptions, Thresholds } from "./synth.js";
+export { poll } from "./poller.js";
+export type { PollOptions } from "./poller.js";
+export { checkScenario, loadScenario, makeAdapter, pollStep } from "./scenario.js";
+export type { Scenario, ScenarioExpectation, ScenarioStep } from "./scenario.js";
+export { renderScenario, synthFor } from "./replay.js";
+export { Bridge } from "./server.js";
+export type { BridgeConfig, BridgeOptions, Page } from "./server.js";
+export { LiveDriver, ReplayDriver } from "./drivers.js";
+export { MockReceiver } from "./mock-receiver.js";
+export { DEFAULT_FIX_GUIDE, makeFixGuide, loadFixGuide } from "./fix-guide.js";
+export type { FixGuide } from "./fix-guide.js";

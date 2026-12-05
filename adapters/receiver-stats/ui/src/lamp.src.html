@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@CSP@">
+<meta name="referrer" content="no-referrer">
+<title>Status Lamp</title>
+<style>/*@BASE@*/
+body { min-width: 0; }
+.lamp {
+  margin: 0;
+  padding: 0.75rem;
+  background: var(--surface);
+  border-left: 6px solid var(--state);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+.top .shape { width: 1.9rem; height: 1.9rem; }
+.top .word { font-size: clamp(1.15rem, 6vw, 1.6rem); line-height: 1.1; margin: 0; }
+.knock { fill: var(--surface); }
+.badge {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.badge.stale { color: var(--unknown); border: 2px dashed var(--unknown); font-weight: 700; }
+.sentence { margin: 0; font-size: clamp(0.95rem, 4.2vw, 1.1rem); }
+.spark { display: grid; gap: 0.15rem; }
+.spark svg { width: 100%; height: 2.6rem; display: block; }
+.spark .line { fill: none; stroke: var(--spark); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.spark .line.rtt { stroke: var(--spark2); stroke-dasharray: 4 3; stroke-width: 1.5; }
+.spark .floor { stroke: var(--muted); stroke-dasharray: 1 3; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.spark .frame { fill: none; stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.numbers { margin: 0; font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.key { display: inline-flex; align-items: center; gap: 0.25rem; }
+.key svg { width: 1.4rem; height: 0.6rem; }
+.key .line { stroke-width: 2; }
+.tools { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.25rem; }
+/* Browser-source overlay: ?compact=1 shows only shape, word and sentence. */
+body.compact .tools, body.compact .spark { display: none; }
+body.compact .lamp { min-height: 0; border-radius: 10px; }
+body.transparent { background: transparent; }
+body.transparent .lamp { background: var(--surface); background: color-mix(in srgb, var(--surface) 90%, transparent); }
+@media (max-width: 260px) {
+  .lamp { padding: 0.55rem; }
+  .badge { margin-left: 0; }
+}
+</style>
+</head>
+<body class="state-unknown">
+<main class="lamp" id="lamp" aria-labelledby="word">
+  <div class="top">
+    <span id="shape"></span>
+    <h1 class="word" id="word">Unknown</h1>
+    <span class="badge" id="badge">waiting</span>
+  </div>
+  <p class="sentence" id="sentence">Waiting for the first status.</p>
+  <div class="spark" id="spark-wrap" hidden>
+    <svg id="spark" viewBox="0 0 100 30" preserveAspectRatio="none" role="img" aria-labelledby="spark-title">
+      <title id="spark-title">No numbers yet</title>
+      <g id="spark-body"></g>
+    </svg>
+    <p class="numbers muted" id="numbers"></p>
+  </div>
+  <p class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" id="announce"></p>
+  <nav class="tools" aria-label="Lamp tools">
+    <a class="button" id="mod-link" href="mod.html">Mod view</a>
+    <button type="button" id="theme">Theme: auto</button>
+  </nav>
+</main>
+<script>/*@CORE@*/</script>
+<script>/*@PAGE@*/</script>
+<script>
+(function () {
+  "use strict";
+  var L = window.StatusLamp;
+  var P = window.LampPage;
+  var $ = function (id) { return document.getElementById(id); };
+  var params = P.params;
+  var base = P.bridgeBase();
+  var reader = new L.Reader();
+  var config = null;
+  var points = [];
+  var lastKey = "";
+  var lastShape = "";
+  var MAX_POINTS = 60;
+
+  if (params.get("compact") === "1") document.body.classList.add("compact");
+  if (params.get("bg") === "transparent") document.body.classList.add("transparent");
+  P.setupTheme($("theme"));
+  if (params.get("src")) $("mod-link").href = "mod.html?src=" + encodeURIComponent(base);
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+  }
+
+  function badge(d) {
+    var el = $("badge");
+    if (d.ageMs === null) {
+      el.textContent = "waiting";
+      el.className = "badge";
+    } else if (!d.fresh) {
+      el.textContent = "no news " + L.format.duration(d.ageMs);
+      el.className = "badge stale";
+    } else {
+      el.textContent = d.ageMs < 1500 ? "updated now" : "updated " + L.format.duration(d.ageMs) + " ago";
+      el.className = "badge";
+    }
+  }
+
+  function sparkline(d) {
+    var wrap = $("spark-wrap");
+    var usable = points.filter(function (p) { return typeof p.bitrate_bps === "number" || typeof p.rtt_ms === "number"; });
+    if (!usable.length || !d.fresh) {
+      wrap.hidden = !usable.length;
+      if (!usable.length) return;
+    } else {
+      wrap.hidden = false;
+    }
+    var t = config && config.thresholds ? config.thresholds : { lowBitrateBps: 800000, rttWarnMs: 1000 };
+    var maxBps = Math.max(t.lowBitrateBps * 1.5, Math.max.apply(null, points.map(function (p) { return p.bitrate_bps || 0; })));
+    var maxRtt = Math.max(t.rttWarnMs * 1.2, Math.max.apply(null, points.map(function (p) { return p.rtt_ms || 0; })));
+    var n = MAX_POINTS - 1;
+    var offset = MAX_POINTS - points.length;
+    function x(i) { return ((i + offset) / n) * 100; }
+    function lines(field, max) {
+      var out = [];
+      var current = [];
+      points.forEach(function (p, i) {
+        var v = p[field];
+        if (typeof v === "number") current.push(x(i).toFixed(2) + "," + (29 - (Math.min(v, max) / max) * 28).toFixed(2));
+        else if (current.length) { out.push(current); current = []; }
+      });
+      if (current.length) out.push(current);
+      return out.map(function (c) { return c.length === 1 ? c.concat([c[0]]) : c; });
+    }
+    var html = '<rect class="frame" x="0" y="0" width="100" height="30"/>';
+    var floorY = (29 - (t.lowBitrateBps / maxBps) * 28).toFixed(2);
+    html += '<line class="floor" x1="0" x2="100" y1="' + floorY + '" y2="' + floorY + '"/>';
+    lines("rtt_ms", maxRtt).forEach(function (c) { html += '<polyline class="line rtt" points="' + c.join(" ") + '"/>'; });
+    lines("bitrate_bps", maxBps).forEach(function (c) { html += '<polyline class="line" points="' + c.join(" ") + '"/>'; });
+    $("spark-body").innerHTML = html;
+    var last = points[points.length - 1] || {};
+    var bps = points.map(function (p) { return p.bitrate_bps; }).filter(function (v) { return typeof v === "number"; });
+    var parts = [];
+    if (typeof last.bitrate_bps === "number") parts.push('<span class="key"><svg viewBox="0 0 10 4" aria-hidden="true"><line class="line" x1="0" x2="10" y1="2" y2="2"/></svg>' + L.format.rate(last.bitrate_bps) + "</span>");
+    if (typeof last.rtt_ms === "number") parts.push('<span class="key"><svg viewBox="0 0 10 4" aria-hidden="true"><line class="line rtt" x1="0" x2="10" y1="2" y2="2"/></svg>' + L.format.millis(last.rtt_ms) + " RTT</span>");
+    if (config) parts.push(esc((config.mode === "replay" ? "replay of " : "") + config.receiver_name));
+    $("numbers").innerHTML = parts.join(" · ");
+    $("spark-title").textContent = bps.length
+      ? "Bitrate over the last " + L.format.duration(points.length * ((config && config.interval_ms) || 2000)) + ": now " +
+        (typeof last.bitrate_bps === "number" ? L.format.rate(last.bitrate_bps) : "unknown") + ", lowest " + L.format.rate(Math.min.apply(null, bps)) + "."
+      : "No bitrate numbers yet.";
+  }
+
+  function render() {
+    var now = P.now();
+    var d = L.describe(reader, now, { point: points[points.length - 1], fixGuide: config && config.fix_guide, sourceName: "the status bridge" });
+    document.body.className = document.body.className.replace(/\bstate-\w+\b/g, "").trim() + " state-" + d.state;
+    if (d.shape !== lastShape) {
+      $("shape").innerHTML = L.svg(d.shape);
+      lastShape = d.shape;
+    }
+    $("word").textContent = d.word;
+    $("sentence").textContent = d.sentence;
+    document.title = d.word + " · Status Lamp";
+    badge(d);
+    sparkline(d);
+    if (d.key !== lastKey) {
+      // Announce only real changes, not the clock ticking inside the sentence.
+      $("announce").textContent = d.word + ". " + d.sentence;
+      lastKey = d.key;
+    }
+  }
+
+  P.connect(base, {
+    config: function (c) { config = c; render(); },
+    samples: function (list) { points = Array.isArray(list) ? list.slice(-MAX_POINTS) : []; render(); },
+    sample: function (p) { points.push(p); if (points.length > MAX_POINTS) points.shift(); render(); },
+    snapshot: function (text) { reader.receive(text, P.now()); render(); },
+  });
+  render();
+  setInterval(render, 1000);
+})();
+</script>
+</body>
+</html>

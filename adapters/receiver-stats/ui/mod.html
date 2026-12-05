@@ -1,0 +1,1042 @@
+<!doctype html>
+<!-- Built from ui/src/mod.src.html by scripts/build-ui.mjs. Edit the sources, then run: npm run ui -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-xpz45hYNU5xITnjqn0Ashne049+HioyMOSo1u4s2Gik=' 'sha256-x55OBI6Jf41KYcXacctaKgKS2qeIQOUq0rUiymrnNts=' 'sha256-GLyFE6ydcHCv3IYMxJdKddF9K9nAZNlK6zsH/cG85I4='; style-src 'sha256-N9Htb1vS2mdK27/LAWqxXiuqo8Try20/FSjWWL7/Zjw='; img-src data:; connect-src 'self' http: https:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Mod view · Status Lamp</title>
+<style>/* Shared by lamp.html and mod.html. Every state has its own shape and word;
+   colour only repeats what those already say. Text colours keep at least
+   4.5:1 against the surface they sit on, shapes at least 3:1. */
+:root {
+  color-scheme: dark;
+  --bg: #121417;
+  --surface: #1b1e23;
+  --line: #3a404a;
+  --text: #eceef1;
+  --muted: #b3bac5;
+  --focus: #8cc8ff;
+  --live: #4bd68b;
+  --warning: #f5c542;
+  --critical: #ff7a70;
+  --ended: #a9bdff;
+  --offline: #b3bac5;
+  --unknown: #d2b8ff;
+  --cleared: #7fd6c2;
+  --spark: #8cc8ff;
+  --spark2: #f0b37a;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, Cantarell, "Noto Sans", sans-serif;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --line: #c9ced6;
+    --text: #16181c;
+    --muted: #4f5662;
+    --focus: #0b5cad;
+    --live: #0d7a3d;
+    --warning: #865700;
+    --critical: #b3261e;
+    --ended: #2f4fb3;
+    --offline: #4f5662;
+    --unknown: #6b3fb8;
+    --cleared: #0f6e5c;
+    --spark: #0b5cad;
+    --spark2: #9a4d00;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --surface: #ffffff;
+  --line: #c9ced6;
+  --text: #16181c;
+  --muted: #4f5662;
+  --focus: #0b5cad;
+  --live: #0d7a3d;
+  --warning: #865700;
+  --critical: #b3261e;
+  --ended: #2f4fb3;
+  --offline: #4f5662;
+  --unknown: #6b3fb8;
+  --cleared: #0f6e5c;
+  --spark: #0b5cad;
+  --spark2: #9a4d00;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.45 var(--font);
+  overflow-wrap: anywhere;
+}
+a { color: var(--focus); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 4px; }
+button, .button {
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+  min-height: 2rem;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+button:hover, .button:hover { border-color: var(--muted); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.state-live { --state: var(--live); }
+.state-warning { --state: var(--warning); }
+.state-critical { --state: var(--critical); }
+.state-ended { --state: var(--ended); }
+.state-offline { --state: var(--offline); }
+.state-unknown { --state: var(--unknown); }
+.state-cleared { --state: var(--cleared); }
+.shape { width: 1em; height: 1em; flex: none; color: var(--state); }
+.word { color: var(--state); font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.muted { color: var(--muted); }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.55; } }
+}
+
+.skip { position: absolute; left: 0.5rem; top: -3rem; background: var(--surface); padding: 0.4rem 0.7rem; border-radius: 6px; z-index: 2; }
+.skip:focus { top: 0.5rem; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0.75rem 1rem 2rem; display: grid; gap: 1rem; }
+.head { background: var(--surface); border-left: 6px solid var(--state); border-radius: 8px; padding: 0.8rem 0.9rem; display: grid; gap: 0.5rem; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.55rem; }
+.top .shape { width: 2rem; height: 2rem; }
+.top .word { font-size: 1.5rem; line-height: 1.1; margin: 0; }
+.knock { fill: var(--surface); }
+.badge { margin-left: auto; font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.55rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge.stale { color: var(--unknown); border: 2px dashed var(--unknown); font-weight: 700; }
+.sentence { margin: 0; font-size: 1.1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.button.primary { border-color: var(--focus); color: var(--focus); font-weight: 600; }
+.small { font-size: 0.85rem; margin: 0; }
+main { display: grid; gap: 1.5rem; }
+section { display: grid; gap: 0.5rem; }
+h2 { font-size: 1rem; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+h2:focus { outline: none; }
+.findings, .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.finding { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--state); border-radius: 8px; padding: 0.6rem 0.7rem; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; }
+.finding .shape { width: 1.4rem; height: 1.4rem; grid-row: span 3; margin-top: 0.1rem; }
+.finding .knock { fill: var(--surface); }
+.finding p { margin: 0; }
+.finding .title { font-weight: 600; }
+.finding .tag { color: var(--state); font-weight: 700; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.04em; margin-right: 0.35rem; }
+.finding .meta { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.finding .actions { grid-column: 2; margin-top: 0.25rem; }
+.timeline li { display: grid; grid-template-columns: 4.6rem auto 1fr; gap: 0.5rem; align-items: start; font-size: 0.92rem; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.timeline time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.timeline .shape { width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; }
+.timeline .knock { fill: var(--bg); }
+.timeline .tag { color: var(--state); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; margin-right: 0.3rem; }
+footer { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+@media (max-width: 420px) {
+  .wrap { padding: 0.5rem 0.6rem 1.5rem; }
+  .timeline li { grid-template-columns: 4.2rem auto 1fr; gap: 0.35rem; }
+  .badge { margin-left: 0; }
+}
+</style>
+</head>
+<body class="state-unknown">
+<a class="skip" href="#timeline-h">Skip to timeline</a>
+<div class="wrap">
+  <header class="head" aria-labelledby="word">
+    <div class="top">
+      <span id="shape"></span>
+      <h1 class="word" id="word">Unknown</h1>
+      <span class="badge" id="badge">waiting</span>
+    </div>
+    <p class="sentence" id="sentence">Waiting for the first status.</p>
+    <div class="actions">
+      <a class="button primary" id="fix-open" href="https://howtoirl.org/fix" target="_blank" rel="noopener noreferrer">Open fix guide</a>
+      <button type="button" id="fix-copy">Copy fix link</button>
+    </div>
+    <p class="small muted" id="source-line">Mod view: what the receiver sees, in plain words.</p>
+  </header>
+  <main>
+    <section aria-labelledby="now-h">
+      <h2 id="now-h">Right now</h2>
+      <ul class="findings" id="findings"></ul>
+      <p class="small muted" id="no-findings">Nothing to report.</p>
+    </section>
+    <section aria-labelledby="blind-h">
+      <h2 id="blind-h">Not visible from the receiver</h2>
+      <p class="small" id="blind">The receiver sees the feed arrive. It can't see the camera picture, the sound or each modem: ask the streamer, or use their app.</p>
+    </section>
+    <section aria-labelledby="timeline-h">
+      <h2 id="timeline-h" tabindex="-1">Timeline</h2>
+      <div class="actions"><button type="button" id="copy-timeline">Copy timeline</button></div>
+      <ol class="timeline" id="timeline" aria-label="Recent changes, newest first"></ol>
+      <p class="small muted" id="no-events">No changes yet.</p>
+    </section>
+  </main>
+  <footer>
+    <button type="button" id="theme">Theme: auto</button>
+    <a class="button" id="lamp-link" href="lamp.html">Lamp</a>
+  </footer>
+</div>
+<p class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" id="announce"></p>
+<p class="visually-hidden" role="status" aria-live="polite" id="copied"></p>
+<script>/* Status Lamp core: a stream-status reader and the words for what it reads.
+ *
+ * Shared by lamp.html and mod.html (scripts/build-ui.mjs inlines it), and
+ * loaded by the tests in Node. No dependencies, no network, no DOM.
+ *
+ * - Reader: the reader rules of spec section 4, behaving like the reference
+ *   readers (tools/stream_status.py, packages/typescript). The tests run the
+ *   shared reader fixtures against it.
+ * - describe(): one lamp state (shape + word) and one plain sentence.
+ * - Timeline: what changed between two snapshots, for the mod view.
+ */
+(function (root) {
+  "use strict";
+
+  /* Filled in by scripts/build-ui.mjs from codes/v0.json and src/fix-guide.ts. */
+  var REGISTRY = {"link.idle_connected":"Connected, carrying almost nothing","capture.signal_lost":"Camera feed stopped","audio.silent":"No sound in the stream","stream.standby":"Standby picture on air","power.on_reserve":"Running on reserve power","power.weak_input":"Power is weak","power.input_resting":"A power input is resting","power.shutting_down":"The box is shutting down","power.protection_reduced":"Running with less power protection","power.board_not_reporting":"The power board isn't reporting"};
+  var DEFAULT_FIX_GUIDE = {"default":"https://howtoirl.org/fix","codes":{"x_statuslamp.transport.low_bitrate":"https://howtoirl.org/something-wrong#lower-bitrate","x_statuslamp.transport.packet_loss":"https://howtoirl.org/something-wrong#time-to-recover","x_statuslamp.transport.high_rtt":"https://howtoirl.org/protocols#latency","x_statuslamp.stream.feed_stopped":"https://howtoirl.org/something-wrong#drops","x_statuslamp.relay.stats_stale":"https://howtoirl.org/something-wrong#where-to-look","capture.signal_lost":"https://howtoirl.org/fix/picture-frozen","audio.silent":"https://howtoirl.org/fix/no-sound-or-alerts","link.idle_connected":"https://howtoirl.org/fix/second-link-idle","stream.standby":"https://howtoirl.org/something-wrong#show-something"}};
+
+  var SEVERITIES = ["info", "warning", "critical"];
+  var STATUSES = ["active", "cleared", "unknown"];
+  var LIVE_STATES = ["live", "not_live", "unknown"];
+  var CHECK_STATES = ["fine", "finding", "unknown"];
+  var REQUIRED = ["code", "subject", "status", "severity", "since", "still_live"];
+  var RANK = { info: 0, warning: 1, critical: 2 };
+
+  function own(object, key) {
+    return Object.prototype.hasOwnProperty.call(object, key);
+  }
+  function isObject(value) {
+    return typeof value === "object" && value !== null && !Array.isArray(value);
+  }
+  function isCount(value) {
+    return typeof value === "number" && Number.isInteger(value) && value >= 0;
+  }
+  function pick(value, allowed, fallback) {
+    return typeof value === "string" && allowed.indexOf(value) >= 0 ? value : fallback;
+  }
+  function get(object, key) {
+    return own(object, key) ? object[key] : null;
+  }
+
+  // ---------------------------------------------------------------------
+  // Reader (spec section 4)
+
+  function acceptable(message) {
+    if (!isObject(message)) return false;
+    if (message.format !== "stream-status" || message.v !== 0) return false;
+    var source = message.source;
+    if (!isObject(source)) return false;
+    if (typeof source.id !== "string" || typeof source.boot !== "string") return false;
+    if (!isCount(source.seq)) return false;
+    if (!isCount(message.valid_for_ms) || message.valid_for_ms < 1000) return false;
+    return Array.isArray(message.findings);
+  }
+
+  function readFinding(item, fresh) {
+    if (!isObject(item)) {
+      return { code: null, kind: null, id: null, status: "unknown", severity: "warning", text: "unreadable" };
+    }
+    var subject = isObject(item.subject) ? item.subject : {};
+    var code = typeof item.code === "string" ? item.code : null;
+    var kind = get(subject, "kind");
+    var id = get(subject, "id");
+    var missing = REQUIRED.some(function (key) { return !own(item, key); });
+    if (missing || code === null || Object.keys(subject).length === 0) {
+      return { code: code, kind: kind, id: id, status: "unknown", severity: "warning", text: "unreadable" };
+    }
+    var status = pick(item.status, STATUSES, "unknown");
+    var severity = pick(item.severity, SEVERITIES, "warning");
+    var known = own(REGISTRY, code);
+    var text;
+    if (known) text = REGISTRY[code];
+    else if (typeof item.summary === "string") text = item.summary;
+    else text = severity + " on " + String(kind) + ":" + String(id);
+    return { code: code, kind: kind, id: id, status: fresh ? status : "unknown", severity: severity, known: known, text: text };
+  }
+
+  function Reader() {
+    this.senders = {};
+    this.rejected = 0;
+    this.ignored = 0;
+    this.lastId = undefined;
+  }
+
+  /** Take one message (object or JSON text) at the reader's own monotonic time. */
+  Reader.prototype.receive = function (message, rxMs) {
+    if (typeof message === "string") {
+      try {
+        message = JSON.parse(message);
+      } catch (e) {
+        this.rejected += 1;
+        return "rejected";
+      }
+    }
+    if (!acceptable(message)) {
+      this.rejected += 1;
+      return "rejected";
+    }
+    var source = message.source;
+    var state = own(this.senders, source.id) ? this.senders[source.id] : undefined;
+    if (state !== undefined && state.boot === source.boot) {
+      if (source.seq <= state.seq) {
+        this.ignored += 1;
+        return "ignored";
+      }
+      state.missed += source.seq - state.seq - 1;
+    } else if (state !== undefined) {
+      state.restarts += 1;
+    }
+    if (state === undefined) {
+      state = { restarts: 0, missed: 0 };
+      this.senders[source.id] = state;
+    }
+    state.boot = source.boot;
+    state.seq = source.seq;
+    state.rxMs = rxMs;
+    state.validForMs = message.valid_for_ms;
+    state.snapshot = message;
+    this.lastId = source.id;
+    return "accepted";
+  };
+
+  /** What to show for one sender (by default the last one heard) at `atMs`. */
+  Reader.prototype.view = function (atMs, sourceId) {
+    var id = sourceId === undefined ? this.lastId : sourceId;
+    var state = id !== undefined && own(this.senders, id) ? this.senders[id] : undefined;
+    if (state === undefined) {
+      return { fresh: false, live: "unknown", findings: [], checked: [], rejected: this.rejected, ignored: this.ignored };
+    }
+    var fresh = atMs < state.rxMs + state.validForMs;
+    var snapshot = state.snapshot;
+    var live = isObject(snapshot.live) ? snapshot.live : {};
+    var liveState = pick(live.state, LIVE_STATES, "unknown");
+    var findings = snapshot.findings.map(function (item) { return readFinding(item, fresh); });
+    var checked = [];
+    var items = Array.isArray(snapshot.checked) ? snapshot.checked : [];
+    items.forEach(function (item) {
+      if (!isObject(item) || !isObject(item.subject)) return;
+      var value = pick(item.state, CHECK_STATES, "unknown");
+      checked.push({ kind: get(item.subject, "kind"), id: get(item.subject, "id"), state: fresh ? value : "unknown" });
+    });
+    return {
+      fresh: fresh,
+      live: fresh ? liveState : "unknown",
+      restarts: state.restarts,
+      missed: state.missed,
+      seq: state.seq,
+      rejected: this.rejected,
+      ignored: this.ignored,
+      findings: findings,
+      checked: checked,
+    };
+  };
+
+  /** The last accepted snapshot, and when it arrived. */
+  Reader.prototype.latest = function (sourceId) {
+    var id = sourceId === undefined ? this.lastId : sourceId;
+    if (id === undefined || !own(this.senders, id)) return undefined;
+    var state = this.senders[id];
+    return { snapshot: state.snapshot, rxMs: state.rxMs, validForMs: state.validForMs };
+  };
+
+  // ---------------------------------------------------------------------
+  // Formatting
+
+  function rate(bps) {
+    if (bps >= 10000000) return Math.round(bps / 1000000) + " Mbps";
+    if (bps >= 1000000) return (bps / 1000000).toFixed(1) + " Mbps";
+    if (bps >= 1000) return Math.round(bps / 1000) + " kbps";
+    return Math.round(bps) + " bit/s";
+  }
+  function duration(ms) {
+    var s = Math.max(0, Math.round(ms / 1000));
+    if (s < 60) return s + " s";
+    var m = Math.floor(s / 60);
+    if (m < 60) return s % 60 && m < 10 ? m + " min " + (s % 60) + " s" : m + " min";
+    var h = Math.floor(m / 60);
+    return m % 60 ? h + " h " + (m % 60) + " min" : h + " h";
+  }
+  function millis(ms) {
+    return ms >= 1000 ? (ms / 1000).toFixed(1) + " s" : Math.round(ms) + " ms";
+  }
+  function percent(ratio) {
+    var p = ratio * 100;
+    return (p >= 10 ? Math.round(p) : p.toFixed(1)) + "%";
+  }
+  function parseTime(text) {
+    var t = typeof text === "string" ? Date.parse(text) : NaN;
+    return isFinite(t) ? t : undefined;
+  }
+  function clock(ms) {
+    var d = new Date(ms);
+    function two(n) { return (n < 10 ? "0" : "") + n; }
+    return two(d.getHours()) + ":" + two(d.getMinutes()) + ":" + two(d.getSeconds());
+  }
+  function evidenceValue(finding, key) {
+    var list = Array.isArray(finding.evidence) ? finding.evidence : [];
+    for (var i = 0; i < list.length; i += 1) {
+      if (isObject(list[i]) && list[i].key === key) return list[i].value;
+    }
+    return undefined;
+  }
+
+  // ---------------------------------------------------------------------
+  // Words
+
+  var LAMP = {
+    live: { word: "Live", shape: "circle" },
+    warning: { word: "Warning", shape: "triangle" },
+    critical: { word: "Critical", shape: "octagon" },
+    ended: { word: "Ended", shape: "square" },
+    offline: { word: "Offline", shape: "bar" },
+    unknown: { word: "Unknown", shape: "ring" },
+  };
+
+  var FAILURE_WORDS = {
+    timeout: "stopped answering",
+    refused: "can't be reached",
+    http_error: "answer with an error",
+    bad_payload: "send something unreadable",
+    frozen: "repeat the same numbers",
+    ambiguous: "show several streams; pick one with --stream",
+  };
+
+  /** Title and sentence for one finding. `f` is the raw finding plus `status`, `severity` and `text` as the reader sees them. */
+  function wordsFor(f, ago) {
+    var code = f.code;
+    var still = f.still_live === true ? " You're still live." : f.still_live === false ? " The stream isn't reaching the receiver." : "";
+    var bps, value;
+    switch (code) {
+      case "x_statuslamp.transport.low_bitrate":
+        bps = evidenceValue(f, "x_statuslamp.transport.bitrate");
+        if (f.status === "cleared") return { title: "Bitrate recovered", sentence: "The bitrate recovered " + ago + "." };
+        if (typeof bps !== "number") return { title: "Low bitrate", sentence: "The bitrate is low." };
+        if (f.severity === "critical" && bps === 0) return { title: "Nothing arriving", sentence: "Connected, but nothing is arriving. Viewers likely see a frozen picture." };
+        if (f.severity === "critical") return { title: "Bitrate collapsed", sentence: "Still connected, but the bitrate collapsed to " + rate(bps) + ". Viewers likely see a frozen picture." };
+        return { title: "Low bitrate", sentence: "Still live, but the bitrate is low: " + rate(bps) + ". Viewers may see a blocky picture." };
+      case "x_statuslamp.transport.packet_loss":
+        value = evidenceValue(f, "x_statuslamp.transport.loss_ratio");
+        var late = evidenceValue(f, "x_statuslamp.transport.dropped_packets");
+        if (f.status === "cleared") return { title: "Packet loss over", sentence: "Packet loss went back to normal " + ago + "." };
+        if (f.severity === "critical") return { title: "Packets arriving too late", sentence: "Still connected, but many packets arrive too late to use. The picture is breaking up." };
+        return {
+          title: "Packet loss",
+          sentence: "Still live, but " + (typeof value === "number" ? percent(value) + " of " : "some ") + "packets are lost on the way in" +
+            (typeof late === "number" && late > 0 ? " and " + late + " came too late" : "") + ". Viewers may see glitches.",
+        };
+      case "x_statuslamp.transport.high_rtt":
+        value = evidenceValue(f, "x_statuslamp.transport.rtt");
+        if (f.status === "cleared") return { title: "Link fast again", sentence: "The round trip went back to normal " + ago + "." };
+        return { title: "Slow link", sentence: "Still live, but the link is slow: " + (typeof value === "number" ? millis(value) + " round trip" : "a long round trip") + ". The picture may stutter." };
+      case "x_statuslamp.stream.feed_stopped":
+        if (f.status === "cleared") {
+          var gap = evidenceValue(f, "x_statuslamp.stream.gap_ms");
+          return { title: "Feed back", sentence: "The feed came back " + ago + (typeof gap === "number" ? " after a " + duration(gap) + " gap" : "") + "." };
+        }
+        return { title: "Feed stopped", sentence: "The feed stopped reaching the receiver." };
+      case "x_statuslamp.relay.stats_stale":
+        value = evidenceValue(f, "x_statuslamp.relay.failure");
+        var how = FAILURE_WORDS[value] || "stopped updating";
+        if (f.status === "cleared") return { title: "Receiver stats back", sentence: "The receiver's stats are updating again (since " + ago + ")." };
+        return { title: "Receiver stats stale", sentence: "The receiver's stats " + how + ". Can't tell whether you're live." };
+      default:
+        if (own(REGISTRY, code || "")) {
+          if (f.status === "cleared") return { title: REGISTRY[code], sentence: REGISTRY[code] + ": back to normal " + ago + "." };
+          return { title: REGISTRY[code], sentence: REGISTRY[code] + "." + still };
+        }
+        return { title: f.text, sentence: f.text + (f.text.slice(-1) === "." ? "" : ".") + (f.status === "cleared" ? " (Over.)" : "") };
+    }
+  }
+
+  /**
+   * One lamp state and one sentence for what a reader holds right now.
+   *   reader: a Reader;  nowMs: the reader's own monotonic clock;
+   *   extra: { point?: latest sample point, fixGuide?, sourceName? }
+   */
+  function describe(reader, nowMs, extra) {
+    extra = extra || {};
+    var latest = reader.latest();
+    var view = reader.view(nowMs);
+    var guide = extra.fixGuide || DEFAULT_FIX_GUIDE;
+    if (!latest) {
+      return result("unknown", "Waiting for the first status" + (extra.sourceName ? " from " + extra.sourceName : "") + ".", [], view, undefined, guide);
+    }
+    var snapshot = latest.snapshot;
+    var ageMs = Math.max(0, nowMs - latest.rxMs);
+    var generated = parseTime(snapshot.generated);
+    // Time between an event in the snapshot and now: measured on the sender's clock up
+    // to `generated`, then on ours since receipt. Never our wall clock against theirs.
+    function since(text) {
+      var t = parseTime(text);
+      if (t === undefined || generated === undefined) return undefined;
+      return Math.max(0, generated - t) + ageMs;
+    }
+    function agoText(text) {
+      var ms = since(text);
+      if (ms === undefined) return "a moment ago";
+      return ms < 10000 ? "just now" : duration(ms) + " ago";
+    }
+    var items = view.findings.map(function (seen, i) {
+      var raw = isObject(snapshot.findings[i]) ? snapshot.findings[i] : {};
+      var f = {
+        code: seen.code, status: seen.status, severity: seen.severity, text: seen.text, known: seen.known,
+        still_live: raw.still_live, evidence: raw.evidence, since: raw.since, summary: raw.summary,
+        kind: seen.kind, id: seen.id,
+      };
+      var words = wordsFor(f, agoText(raw.since));
+      f.title = words.title;
+      f.sentence = words.sentence;
+      f.sinceMs = since(raw.since);
+      f.fixUrl = fixUrl(seen.code, guide);
+      return f;
+    });
+    var state, sentence, headline;
+    if (!view.fresh) {
+      state = "unknown";
+      sentence = "No news from " + (extra.sourceName || "the status bridge") + " for " + duration(ageMs) + ". Can't tell whether you're live.";
+      return result(state, sentence, items, view, undefined, guide, ageMs, latest.validForMs);
+    }
+    var open = items.filter(function (f) { return f.status === "active"; });
+    var worst = null;
+    open.forEach(function (f) {
+      if (f.severity === "info") return;
+      if (!worst || RANK[f.severity] > RANK[worst.severity]) worst = f;
+    });
+    var live = view.live;
+    var stale = items.filter(function (f) { return f.code === "x_statuslamp.relay.stats_stale" && f.status === "active"; })[0];
+    if (live === "unknown") {
+      state = "unknown";
+      if (stale) {
+        headline = stale;
+        var staleMs = evidenceValue(stale, "x_statuslamp.relay.stale_ms");
+        var how = FAILURE_WORDS[evidenceValue(stale, "x_statuslamp.relay.failure")];
+        sentence = typeof staleMs === "number" && evidenceValue(stale, "x_statuslamp.relay.failure") !== "ambiguous"
+          ? "The receiver's stats stopped updating " + duration(staleMs + ageMs) + " ago. Can't tell whether you're live."
+          : "The receiver's stats " + (how || "can't be read") + ". Can't tell whether you're live.";
+      } else if (worst) {
+        headline = worst;
+        sentence = worst.sentence + " Whether the stream is live is unknown.";
+      } else {
+        sentence = "The sender can't tell whether the stream is live right now.";
+      }
+    } else if (live === "not_live") {
+      var stopped = open.filter(function (f) { return f.code === "x_statuslamp.stream.feed_stopped"; })[0];
+      var other = worst && worst.code !== "x_statuslamp.stream.feed_stopped" && worst.severity === "critical" ? worst : null;
+      var offFor = since(isObject(snapshot.live) ? snapshot.live.since : null);
+      if (other) {
+        state = "critical";
+        headline = other;
+        sentence = other.sentence;
+      } else if (stopped) {
+        state = "ended";
+        headline = stopped;
+        sentence = offFor === undefined || offFor < 10000
+          ? "The feed just stopped reaching the receiver."
+          : "The feed stopped reaching the receiver " + duration(offFor) + " ago.";
+      } else {
+        state = "offline";
+        sentence = offFor === undefined ? "Offline. No feed at the receiver." : "Offline for " + duration(offFor) + ". No feed at the receiver.";
+      }
+    } else if (worst) {
+      state = worst.severity === "critical" ? "critical" : "warning";
+      headline = worst;
+      sentence = worst.sentence;
+    } else {
+      state = "live";
+      var info = open.filter(function (f) { return f.severity === "info"; })[0];
+      var recent = items
+        .filter(function (f) { return f.status === "cleared" && f.sinceMs !== undefined && f.sinceMs < 120000; })
+        .sort(function (a, b) { return a.sinceMs - b.sinceMs; })[0];
+      var point = extra.point;
+      var steady = point && typeof point.bitrate_bps === "number"
+        ? "Live. The feed is arriving steadily at " + rate(point.bitrate_bps) + "."
+        : "Live. Nothing wrong at the receiver.";
+      if (info) {
+        headline = info;
+        sentence = "Live. " + info.sentence;
+      } else if (recent) {
+        headline = recent;
+        sentence = "Live. " + recent.sentence;
+      } else {
+        sentence = steady;
+      }
+    }
+    return result(state, sentence, items, view, headline, guide, ageMs, latest.validForMs);
+  }
+
+  function result(state, sentence, items, view, headline, guide, ageMs, validForMs) {
+    var lamp = LAMP[state];
+    return {
+      state: state,
+      word: lamp.word,
+      shape: lamp.shape,
+      sentence: sentence,
+      headline: headline || null,
+      fixUrl: headline ? headline.fixUrl : guide.default,
+      findings: items,
+      checked: view.checked,
+      fresh: view.fresh,
+      ageMs: ageMs === undefined ? null : ageMs,
+      validForMs: validForMs === undefined ? null : validForMs,
+      // Stable while nothing meaningful changes: announce to screen readers only when this does.
+      key: state + "|" + (headline ? headline.code + "/" + headline.status + "/" + headline.severity : "-"),
+    };
+  }
+
+  function fixUrl(code, guide) {
+    guide = guide || DEFAULT_FIX_GUIDE;
+    var url = code && guide.codes && own(guide.codes, code) ? guide.codes[code] : guide.default;
+    return /^https?:\/\//i.test(String(url)) ? String(url) : DEFAULT_FIX_GUIDE.default;
+  }
+
+  // ---------------------------------------------------------------------
+  // Timeline: what changed from one snapshot to the next
+
+  function identity(f) {
+    var s = isObject(f.subject) ? f.subject : {};
+    return String(f.code) + "|" + String(s.kind) + "|" + String(s.id);
+  }
+
+  function Timeline(max) {
+    this.max = max || 60;
+    this.events = [];
+    this.previous = null;
+    this.contact = true;
+  }
+
+  Timeline.prototype.add = function (event) {
+    var last = this.events[0];
+    if (last && last.text === event.text && last.level === event.level) return;
+    this.events.unshift(event);
+    if (this.events.length > this.max) this.events.length = this.max;
+  };
+
+  /** Look at one snapshot (from the backlog or live). Returns the events it added. */
+  Timeline.prototype.observe = function (snapshot) {
+    if (!acceptable(snapshot)) return [];
+    var before = this.events.length;
+    var prev = this.previous;
+    var at = parseTime(snapshot.generated);
+    if (at === undefined) at = Date.now();
+    if (prev && prev.source.id === snapshot.source.id) {
+      if (prev.source.boot === snapshot.source.boot && snapshot.source.seq <= prev.source.seq) return [];
+      if (prev.source.boot !== snapshot.source.boot) this.add({ at: at, level: "info", text: "The status bridge restarted" });
+    }
+    var liveNow = isObject(snapshot.live) ? pick(snapshot.live.state, LIVE_STATES, "unknown") : "unknown";
+    var livePrev = prev && isObject(prev.live) ? pick(prev.live.state, LIVE_STATES, "unknown") : null;
+    var prevFindings = {};
+    if (prev) prev.findings.forEach(function (f) { if (isObject(f)) prevFindings[identity(f)] = f; });
+    var self = this;
+    var newFindings = {};
+    snapshot.findings.forEach(function (f) {
+      if (!isObject(f)) return;
+      var id = identity(f);
+      newFindings[id] = true;
+      var old = prevFindings[id];
+      var status = pick(f.status, STATUSES, "unknown");
+      var severity = pick(f.severity, SEVERITIES, "warning");
+      if (old && old.status === f.status && old.severity === f.severity) return;
+      if (!old && status === "cleared" && prev) return; // appeared already over: nothing new
+      var seen = readFinding(f, true);
+      var raw = { code: seen.code, status: status, severity: severity, text: seen.text, still_live: f.still_live, evidence: f.evidence };
+      var words = wordsFor(raw, "just now");
+      var text;
+      var level;
+      if (status === "cleared") {
+        level = "cleared";
+        text = words.title;
+        var gap = evidenceValue(f, "x_statuslamp.stream.gap_ms");
+        if (f.code === "x_statuslamp.stream.feed_stopped" && typeof gap === "number") text += " after a " + duration(gap) + " gap";
+      } else if (status === "unknown") {
+        level = "unknown";
+        text = "Can't check: " + wordsFor({ code: seen.code, status: "active", severity: severity, text: seen.text, evidence: f.evidence }, "").title.toLowerCase();
+      } else {
+        level = severity;
+        text = words.title + (old && old.status === "active" && RANK[severity] > RANK[old.severity] ? " (worse)" : "");
+        var detail = detailFor(f);
+        if (detail) text += ": " + detail;
+      }
+      self.add({ at: parseTime(f.since) || at, level: level, text: text, code: seen.code });
+    });
+    Object.keys(prevFindings).forEach(function (id) {
+      var old = prevFindings[id];
+      if (newFindings[id] || old.status === "cleared") return;
+      var title = wordsFor(readFindingWords(old), "").title;
+      self.add({ at: at, level: "info", text: title + ": no longer reported" });
+    });
+    if (livePrev !== liveNow) {
+      var liveSince = isObject(snapshot.live) ? parseTime(snapshot.live.since) : undefined;
+      var text = liveNow === "live" ? "Live" : liveNow === "not_live" ? (livePrev === "live" ? "Feed stopped: not live" : "Not live") : "Can't tell whether the stream is live";
+      this.add({ at: liveSince || at, level: liveNow === "live" ? "live" : liveNow === "not_live" ? "offline" : "unknown", text: text });
+    }
+    this.previous = snapshot;
+    return this.events.slice(0, this.events.length - before);
+  };
+
+  function readFindingWords(f) {
+    var seen = readFinding(f, true);
+    return { code: seen.code, status: "active", severity: seen.severity, text: seen.text, evidence: f.evidence };
+  }
+
+  function detailFor(f) {
+    var bps = evidenceValue(f, "x_statuslamp.transport.bitrate");
+    if (typeof bps === "number") return rate(bps);
+    var rtt = evidenceValue(f, "x_statuslamp.transport.rtt");
+    if (typeof rtt === "number") return millis(rtt) + " round trip";
+    var loss = evidenceValue(f, "x_statuslamp.transport.loss_ratio");
+    if (typeof loss === "number") return percent(loss) + " lost";
+    var failure = evidenceValue(f, "x_statuslamp.relay.failure");
+    if (typeof failure === "string") return FAILURE_WORDS[failure] || failure;
+    return "";
+  }
+
+  /** The reader lost contact (snapshots stopped) or regained it. Client-side events. */
+  Timeline.prototype.contactChanged = function (fresh, atWallMs) {
+    if (fresh === this.contact) return;
+    this.contact = fresh;
+    this.add({ at: atWallMs, level: fresh ? "live" : "unknown", text: fresh ? "Status updates resumed" : "Status updates stopped: everything reads unknown" });
+  };
+
+  Timeline.prototype.asText = function () {
+    return this.events.map(function (e) { return clock(e.at) + "  " + e.level + "  " + e.text; }).join("\n");
+  };
+
+  /* Inline SVG for each lamp shape (24 x 24). `.knock` parts take the surface colour. */
+  var SHAPES = {
+    circle: '<circle cx="12" cy="12" r="10.5" fill="currentColor"/>',
+    triangle: '<path d="M12 1.6 23.2 21.4H.8Z" fill="currentColor"/><path class="knock" d="M10.8 8h2.4l-.4 7h-1.6zM12 16.4a1.4 1.4 0 1 1 0 2.8 1.4 1.4 0 0 1 0-2.8z"/>',
+    octagon: '<path d="M7.03 1h9.94L23 7.03v9.94L16.97 23H7.03L1 16.97V7.03z" fill="currentColor"/><path class="knock" d="m8.1 6.4 3.9 3.9 3.9-3.9 1.7 1.7-3.9 3.9 3.9 3.9-1.7 1.7-3.9-3.9-3.9 3.9-1.7-1.7 3.9-3.9-3.9-3.9z"/>',
+    square: '<rect x="2.5" y="2.5" width="19" height="19" rx="2.5" fill="currentColor"/>',
+    bar: '<rect x="1.5" y="8.5" width="21" height="7" rx="3.5" fill="currentColor"/>',
+    ring: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3.6 2.6"/>' +
+      '<path d="M9.4 9.3a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2 1-1.2 1.8v.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<circle cx="12" cy="17.4" r="1.35" fill="currentColor"/>',
+    check: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/>' +
+      '<path d="m7 12.4 3.3 3.3L17.2 8.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+    dot: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.5" fill="currentColor"/>',
+  };
+
+  /** Shape, word and colour class for a severity or event level (findings and timeline). */
+  var LEVELS = {
+    critical: { shape: "octagon", word: "Critical", cls: "state-critical" },
+    warning: { shape: "triangle", word: "Warning", cls: "state-warning" },
+    info: { shape: "dot", word: "Info", cls: "state-ended" },
+    cleared: { shape: "check", word: "Over", cls: "state-cleared" },
+    unknown: { shape: "ring", word: "Unknown", cls: "state-unknown" },
+    live: { shape: "circle", word: "Live", cls: "state-live" },
+    offline: { shape: "bar", word: "Not live", cls: "state-offline" },
+  };
+
+  function svg(shape, label) {
+    return '<svg class="shape" viewBox="0 0 24 24" ' + (label ? 'role="img" aria-label="' + label + '"' : 'aria-hidden="true"') +
+      ' focusable="false">' + (SHAPES[shape] || SHAPES.ring) + "</svg>";
+  }
+
+  root.StatusLamp = {
+    SHAPES: SHAPES,
+    LEVELS: LEVELS,
+    svg: svg,
+    Reader: Reader,
+    Timeline: Timeline,
+    describe: describe,
+    fixUrl: fixUrl,
+    format: { rate: rate, duration: duration, millis: millis, percent: percent, clock: clock },
+    LAMP: LAMP,
+    REGISTRY: REGISTRY,
+    DEFAULT_FIX_GUIDE: DEFAULT_FIX_GUIDE,
+  };
+})(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script>/* Browser helpers shared by lamp.html and mod.html: where the bridge is,
+ * the theme switch, the event stream (with a polling fallback) and copying. */
+(function (root) {
+  "use strict";
+  var params = new URLSearchParams(root.location.search);
+
+  /** The bridge's base URL: ?src=, else this page's origin, else the default local port. */
+  function bridgeBase() {
+    var src = params.get("src");
+    if (src && /^https?:\/\//i.test(src)) return src.replace(/\/+$/, "");
+    if (/^https?:$/.test(root.location.protocol)) return root.location.origin;
+    return "http://127.0.0.1:8787";
+  }
+
+  function store(key, value) {
+    try {
+      if (value === undefined) return root.localStorage.getItem(key);
+      if (value === null) root.localStorage.removeItem(key);
+      else root.localStorage.setItem(key, value);
+    } catch (e) {
+      /* storage can be unavailable (private window, OBS without a profile): fine */
+    }
+    return null;
+  }
+
+  var THEMES = ["auto", "dark", "light"];
+  function applyTheme(theme) {
+    if (theme === "dark" || theme === "light") root.document.documentElement.setAttribute("data-theme", theme);
+    else root.document.documentElement.removeAttribute("data-theme");
+  }
+  /** Wire a button that cycles auto / dark / light. ?theme= wins over the stored choice. */
+  function setupTheme(button) {
+    var theme = params.get("theme") || store("status-lamp-theme") || "auto";
+    if (THEMES.indexOf(theme) < 0) theme = "auto";
+    applyTheme(theme);
+    if (!button) return;
+    function label() {
+      button.textContent = "Theme: " + theme;
+    }
+    label();
+    button.addEventListener("click", function () {
+      theme = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length];
+      applyTheme(theme);
+      store("status-lamp-theme", theme === "auto" ? null : theme);
+      label();
+    });
+  }
+
+  /**
+   * Listen to the bridge. handlers: config, backlog, samples, snapshot(raw JSON text), sample.
+   * Uses Server-Sent Events; polls /status.json every 2 s where EventSource is missing.
+   */
+  function connect(base, handlers) {
+    function parse(text) {
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        return undefined;
+      }
+    }
+    if (typeof root.EventSource === "function") {
+      var source = new root.EventSource(base + "/events");
+      ["config", "backlog", "samples", "sample"].forEach(function (name) {
+        source.addEventListener(name, function (event) {
+          var data = parse(event.data);
+          if (data !== undefined && handlers[name]) handlers[name](data);
+        });
+      });
+      source.addEventListener("snapshot", function (event) {
+        if (handlers.snapshot) handlers.snapshot(event.data);
+      });
+      return function () { source.close(); };
+    }
+    var stopped = false;
+    function tick() {
+      if (stopped) return;
+      root.fetch(base + "/status.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.text() : undefined; })
+        .then(function (text) { if (text && handlers.snapshot) handlers.snapshot(text); })
+        .catch(function () {})
+        .then(function () { root.setTimeout(tick, 2000); });
+    }
+    root.fetch(base + "/config.json").then(function (r) { return r.json(); }).then(function (c) { if (handlers.config) handlers.config(c); }).catch(function () {});
+    tick();
+    return function () { stopped = true; };
+  }
+
+  /** Copy text; resolves true when it worked. */
+  function copy(text) {
+    if (root.navigator.clipboard && root.isSecureContext) {
+      return root.navigator.clipboard.writeText(text).then(function () { return true; }, function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+    function fallback() {
+      var area = root.document.createElement("textarea");
+      area.value = text;
+      area.setAttribute("readonly", "");
+      area.className = "visually-hidden";
+      root.document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try {
+        ok = root.document.execCommand("copy");
+      } catch (e) {
+        ok = false;
+      }
+      root.document.body.removeChild(area);
+      return ok;
+    }
+  }
+
+  function now() {
+    return root.performance.now();
+  }
+
+  root.LampPage = { params: params, bridgeBase: bridgeBase, setupTheme: setupTheme, connect: connect, copy: copy, now: now };
+})(window);
+</script>
+<script>
+(function () {
+  "use strict";
+  var L = window.StatusLamp;
+  var P = window.LampPage;
+  var $ = function (id) { return document.getElementById(id); };
+  var base = P.bridgeBase();
+  var reader = new L.Reader();
+  var timeline = new L.Timeline(80);
+  var config = null;
+  var lastKey = "";
+  var lastShape = "";
+  var listKey = "";
+  var current = null;
+
+  P.setupTheme($("theme"));
+  if (P.params.get("src")) $("lamp-link").href = "lamp.html?src=" + encodeURIComponent(base);
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+  }
+
+  function badge(d) {
+    var el = $("badge");
+    if (d.ageMs === null) { el.textContent = "waiting"; el.className = "badge"; return; }
+    if (!d.fresh) { el.textContent = "no news " + L.format.duration(d.ageMs); el.className = "badge stale"; return; }
+    el.textContent = d.ageMs < 1500 ? "updated now" : "updated " + L.format.duration(d.ageMs) + " ago";
+    el.className = "badge";
+  }
+
+  function stillText(value) {
+    return value === true ? "still live: yes" : value === false ? "still live: no" : "still live: unknown";
+  }
+
+  function whenText(f) {
+    if (f.sinceMs === undefined) return "";
+    if (f.sinceMs < 1000) return f.status === "cleared" ? "just over" : "just now";
+    var d = L.format.duration(f.sinceMs);
+    if (f.status === "cleared") return "over for " + d;
+    if (f.status === "unknown") return "unknown for " + d;
+    return "for " + d;
+  }
+
+  function findingLevel(f) {
+    if (f.status === "cleared") return "cleared";
+    if (f.status === "unknown") return "unknown";
+    return f.severity;
+  }
+
+  function renderFindings(d) {
+    var list = d.findings.slice().sort(function (a, b) {
+      var order = { critical: 0, warning: 1, unknown: 2, info: 3, cleared: 4 };
+      return order[findingLevel(a)] - order[findingLevel(b)];
+    });
+    var key = JSON.stringify(list.map(function (f) { return [f.code, f.kind, f.id, f.status, f.severity, f.sentence, f.fixUrl]; }));
+    if (key !== listKey) {
+      // Rebuild only when the content changes, and keep keyboard focus where it was.
+      var focused = document.activeElement && document.activeElement.getAttribute("data-focus");
+      $("findings").innerHTML = list.map(function (f, i) {
+        var level = L.LEVELS[findingLevel(f)];
+        var subject = f.kind + ":" + f.id;
+        return '<li class="finding ' + level.cls + '">' + L.svg(level.shape) +
+          '<p class="title"><span class="tag">' + level.word + "</span>" + esc(f.title) + "</p>" +
+          "<p>" + esc(f.sentence) + "</p>" +
+          '<p class="meta"><span data-when="' + i + '"></span> · ' + stillText(f.still_live) + " · " + esc(subject) + "</p>" +
+          (f.status === "cleared" ? "" :
+            '<div class="actions"><a class="button" data-focus="open-' + esc(f.code) + '" href="' + esc(f.fixUrl) + '" target="_blank" rel="noopener noreferrer">Fix guide<span class="visually-hidden">: ' + esc(f.title) + "</span></a>" +
+            '<button type="button" class="copy" data-focus="copy-' + esc(f.code) + '" data-url="' + esc(f.fixUrl) + '">Copy link<span class="visually-hidden">: ' + esc(f.title) + "</span></button></div>") +
+          "</li>";
+      }).join("");
+      listKey = key;
+      if (focused) {
+        var again = document.querySelector('[data-focus="' + focused.replace(/"/g, "") + '"]');
+        if (again) again.focus();
+      }
+    }
+    list.forEach(function (f, i) {
+      var el = document.querySelector('[data-when="' + i + '"]');
+      if (el) el.textContent = whenText(f);
+    });
+    $("no-findings").hidden = list.length > 0;
+  }
+
+  function renderBlind(d) {
+    var names = { capture: "the camera picture", audio: "the sound", link: "each modem", power: "the power board" };
+    var blind = d.checked.filter(function (c) { return c.state === "unknown" && names[c.kind]; }).map(function (c) { return names[c.kind]; });
+    if (blind.length) {
+      $("blind").textContent = "The receiver sees the feed arrive. It can't see " + blind.join(", ").replace(/, ([^,]*)$/, " or $1") + ": ask the streamer, or check their app.";
+    }
+  }
+
+  var timelineKey = "";
+  function renderTimeline() {
+    var key = timeline.events.length + "|" + (timeline.events[0] ? timeline.events[0].at + timeline.events[0].text : "");
+    if (key === timelineKey) return;
+    timelineKey = key;
+    $("timeline").innerHTML = timeline.events.map(function (e) {
+      var level = L.LEVELS[e.level] || L.LEVELS.info;
+      return '<li class="' + level.cls + '"><time datetime="' + new Date(e.at).toISOString() + '">' + L.format.clock(e.at) + "</time>" +
+        L.svg(level.shape) + '<span><span class="tag">' + level.word + "</span>" + esc(e.text) + "</span></li>";
+    }).join("");
+    $("no-events").hidden = timeline.events.length > 0;
+  }
+
+  function render() {
+    var d = L.describe(reader, P.now(), { fixGuide: config && config.fix_guide, sourceName: "the status bridge" });
+    current = d;
+    document.body.className = document.body.className.replace(/\bstate-\w+\b/g, "").trim() + " state-" + d.state;
+    if (d.shape !== lastShape) { $("shape").innerHTML = L.svg(d.shape); lastShape = d.shape; }
+    $("word").textContent = d.word;
+    $("sentence").textContent = d.sentence;
+    document.title = d.word + " · Mod view";
+    badge(d);
+    var open = $("fix-open");
+    if (open.getAttribute("href") !== d.fixUrl) open.setAttribute("href", d.fixUrl);
+    open.textContent = d.headline ? "Open fix guide: " + d.headline.title : "Open fix guide";
+    renderFindings(d);
+    renderBlind(d);
+    if (d.ageMs !== null) timeline.contactChanged(d.fresh, Date.now());
+    renderTimeline();
+    if (config) $("source-line").textContent = "Reading " + config.receiver_name + (config.mode === "replay" ? " (replay)" : "") + " through the local status bridge.";
+    if (d.key !== lastKey) { $("announce").textContent = d.word + ". " + d.sentence; lastKey = d.key; }
+  }
+
+  function copied(ok, what) {
+    $("copied").textContent = ok ? what + " copied." : "Couldn't copy. Select it and copy by hand.";
+  }
+
+  $("fix-copy").addEventListener("click", function () {
+    var url = current ? current.fixUrl : L.DEFAULT_FIX_GUIDE.default;
+    P.copy(url).then(function (ok) { copied(ok, "Fix link"); });
+  });
+  $("findings").addEventListener("click", function (event) {
+    var target = event.target.closest ? event.target.closest("button.copy") : null;
+    if (target) P.copy(target.getAttribute("data-url")).then(function (ok) { copied(ok, "Fix link"); });
+  });
+  $("copy-timeline").addEventListener("click", function () {
+    P.copy(timeline.asText() || "No changes yet.").then(function (ok) { copied(ok, "Timeline"); });
+  });
+
+  P.connect(base, {
+    config: function (c) { config = c; render(); },
+    backlog: function (list) {
+      if (Array.isArray(list)) list.forEach(function (snapshot) { timeline.observe(snapshot); });
+      render();
+    },
+    snapshot: function (text) {
+      if (reader.receive(text, P.now()) === "accepted") {
+        try { timeline.observe(JSON.parse(text)); } catch (e) { /* the reader already rejected bad JSON */ }
+      }
+      render();
+    },
+  });
+  render();
+  setInterval(render, 1000);
+})();
+</script>
+</body>
+</html>

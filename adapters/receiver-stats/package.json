@@ -1,0 +1,48 @@
+{
+  "name": "@irl-commons/status-lamp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turns ingest-server stats (SRT Live Server, MediaMTX, nginx-rtmp) into stream-status snapshots, with an OBS dock and a mod view.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "status-lamp": "./dist/src/cli.js"
+  },
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    }
+  },
+  "scripts": {
+    "fixtures": "node scripts/make-fixtures.mjs",
+    "fixtures:check": "node scripts/make-fixtures.mjs --check",
+    "ui": "node scripts/build-ui.mjs",
+    "ui:check": "node scripts/build-ui.mjs --check",
+    "build": "node scripts/check-core-package.mjs && node --input-type=module -e \"import {rmSync} from 'node:fs'; rmSync('dist', {recursive:true, force:true})\" && tsc -p tsconfig.json",
+    "test": "npm run build && node --test --test-concurrency=3 \"dist/test/*.test.js\"",
+    "cross-validate": "node scripts/cross-validate.mjs",
+    "loopback": "node scripts/live-loopback.mjs",
+    "validate:all": "node scripts/live-loopback.mjs --out \"${TMPDIR:-/tmp}/status-lamp-live-loopback\" && node scripts/cross-validate.mjs --include \"${TMPDIR:-/tmp}/status-lamp-live-loopback\"",
+    "test:browser": "node scripts/browser-check.mjs",
+    "start": "node dist/src/cli.js",
+    "demo": "node dist/src/cli.js demo"
+  },
+  "dependencies": {
+    "@irl-commons/stream-status": "file:../../packages/typescript"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.4",
+    "typescript": "6.0.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/irl-commons/stream-status.git",
+    "directory": "adapters/receiver-stats"
+  }
+}
