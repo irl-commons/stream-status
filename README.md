@@ -39,4 +39,5 @@ stream-status lets each part say it once, in one shape, so any app can show it: 
 | [`tools/stream_status.py`](tools/stream_status.py) | Validator, reference reader and in-band codec (Python 3, needs `jsonschema`) |
 | [`packages/`](packages/README.md) | Language packages built from the schema: [TypeScript](packages/typescript/README.md) now, Swift, Kotlin and Rust planned |
 | [`tools/conformance.py`](tools/conformance.py) | Checks that every implementation passes the fixtures and agrees with the others |
+| [`adapters/receiver-stats/`](adapters/receiver-stats/README.md) | Status Lamp: turns SRT Live Server, MediaMTX and nginx-rtmp stats into snapshots, with an OBS dock and a mod view |
 | [`SECURITY.md`](SECURITY.md) | How to report a security problem |

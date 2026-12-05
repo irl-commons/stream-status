@@ -1,0 +1,31 @@
+{
+  "pageCount": 1,
+  "itemCount": 1,
+  "items": [
+    {
+      "name": "feed1",
+      "confName": "all_others",
+      "source": { "type": "rtmpConn", "id": "4e8a1b2c-7d3f-4a90-b5e6-0c9d8f7a6b51" },
+      "ready": true,
+      "readyTime": "2026-11-14T20:59:02.500Z",
+      "available": true,
+      "availableTime": "2026-11-14T20:59:02.500Z",
+      "online": true,
+      "onlineTime": "2026-11-14T20:59:02.500Z",
+      "tracks": ["H264", "MPEG-4 Audio"],
+      "tracks2": [
+        { "codec": "H264", "codecProps": { "width": 1920, "height": 1080, "profile": "High", "level": "4.1" } },
+        { "codec": "MPEG-4 Audio", "codecProps": { "sampleRate": 48000, "channelCount": 2 } }
+      ],
+      "readers": [],
+      "readerCount": 0,
+      "bytesReceived": 104857600,
+      "bytesSent": 0,
+      "inboundBytes": 104857600,
+      "outboundBytes": 0,
+      "inboundFramesInError": 0,
+      "forwardDestCount": 0,
+      "recording": false
+    }
+  ]
+}

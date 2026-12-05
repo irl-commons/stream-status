@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@CSP@">
+<meta name="referrer" content="no-referrer">
+<title>Mod view · Status Lamp</title>
+<style>/*@BASE@*/
+.skip { position: absolute; left: 0.5rem; top: -3rem; background: var(--surface); padding: 0.4rem 0.7rem; border-radius: 6px; z-index: 2; }
+.skip:focus { top: 0.5rem; }
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0.75rem 1rem 2rem; display: grid; gap: 1rem; }
+.head { background: var(--surface); border-left: 6px solid var(--state); border-radius: 8px; padding: 0.8rem 0.9rem; display: grid; gap: 0.5rem; }
+.top { display: flex; align-items: center; flex-wrap: wrap; gap: 0.25rem 0.55rem; }
+.top .shape { width: 2rem; height: 2rem; }
+.top .word { font-size: 1.5rem; line-height: 1.1; margin: 0; }
+.knock { fill: var(--surface); }
+.badge { margin-left: auto; font-size: 0.8rem; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.55rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.badge.stale { color: var(--unknown); border: 2px dashed var(--unknown); font-weight: 700; }
+.sentence { margin: 0; font-size: 1.1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+.button.primary { border-color: var(--focus); color: var(--focus); font-weight: 600; }
+.small { font-size: 0.85rem; margin: 0; }
+main { display: grid; gap: 1.5rem; }
+section { display: grid; gap: 0.5rem; }
+h2 { font-size: 1rem; margin: 0; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+h2:focus { outline: none; }
+.findings, .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+.finding { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--state); border-radius: 8px; padding: 0.6rem 0.7rem; display: grid; grid-template-columns: auto 1fr; gap: 0.15rem 0.6rem; }
+.finding .shape { width: 1.4rem; height: 1.4rem; grid-row: span 3; margin-top: 0.1rem; }
+.finding .knock { fill: var(--surface); }
+.finding p { margin: 0; }
+.finding .title { font-weight: 600; }
+.finding .tag { color: var(--state); font-weight: 700; text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.04em; margin-right: 0.35rem; }
+.finding .meta { font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.finding .actions { grid-column: 2; margin-top: 0.25rem; }
+.timeline li { display: grid; grid-template-columns: 4.6rem auto 1fr; gap: 0.5rem; align-items: start; font-size: 0.92rem; padding: 0.3rem 0; border-bottom: 1px solid var(--line); }
+.timeline time { color: var(--muted); font-variant-numeric: tabular-nums; }
+.timeline .shape { width: 1.1rem; height: 1.1rem; margin-top: 0.15rem; }
+.timeline .knock { fill: var(--bg); }
+.timeline .tag { color: var(--state); font-weight: 700; font-size: 0.75rem; text-transform: uppercase; margin-right: 0.3rem; }
+footer { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+@media (max-width: 420px) {
+  .wrap { padding: 0.5rem 0.6rem 1.5rem; }
+  .timeline li { grid-template-columns: 4.2rem auto 1fr; gap: 0.35rem; }
+  .badge { margin-left: 0; }
+}
+</style>
+</head>
+<body class="state-unknown">
+<a class="skip" href="#timeline-h">Skip to timeline</a>
+<div class="wrap">
+  <header class="head" aria-labelledby="word">
+    <div class="top">
+      <span id="shape"></span>
+      <h1 class="word" id="word">Unknown</h1>
+      <span class="badge" id="badge">waiting</span>
+    </div>
+    <p class="sentence" id="sentence">Waiting for the first status.</p>
+    <div class="actions">
+      <a class="button primary" id="fix-open" href="https://howtoirl.org/fix" target="_blank" rel="noopener noreferrer">Open fix guide</a>
+      <button type="button" id="fix-copy">Copy fix link</button>
+    </div>
+    <p class="small muted" id="source-line">Mod view: what the receiver sees, in plain words.</p>
+  </header>
+  <main>
+    <section aria-labelledby="now-h">
+      <h2 id="now-h">Right now</h2>
+      <ul class="findings" id="findings"></ul>
+      <p class="small muted" id="no-findings">Nothing to report.</p>
+    </section>
+    <section aria-labelledby="blind-h">
+      <h2 id="blind-h">Not visible from the receiver</h2>
+      <p class="small" id="blind">The receiver sees the feed arrive. It can't see the camera picture, the sound or each modem: ask the streamer, or use their app.</p>
+    </section>
+    <section aria-labelledby="timeline-h">
+      <h2 id="timeline-h" tabindex="-1">Timeline</h2>
+      <div class="actions"><button type="button" id="copy-timeline">Copy timeline</button></div>
+      <ol class="timeline" id="timeline" aria-label="Recent changes, newest first"></ol>
+      <p class="small muted" id="no-events">No changes yet.</p>
+    </section>
+  </main>
+  <footer>
+    <button type="button" id="theme">Theme: auto</button>
+    <a class="button" id="lamp-link" href="lamp.html">Lamp</a>
+  </footer>
+</div>
+<p class="visually-hidden" role="status" aria-live="polite" aria-atomic="true" id="announce"></p>
+<p class="visually-hidden" role="status" aria-live="polite" id="copied"></p>
+<script>/*@CORE@*/</script>
+<script>/*@PAGE@*/</script>
+<script>
+(function () {
+  "use strict";
+  var L = window.StatusLamp;
+  var P = window.LampPage;
+  var $ = function (id) { return document.getElementById(id); };
+  var base = P.bridgeBase();
+  var reader = new L.Reader();
+  var timeline = new L.Timeline(80);
+  var config = null;
+  var lastKey = "";
+  var lastShape = "";
+  var listKey = "";
+  var current = null;
+
+  P.setupTheme($("theme"));
+  if (P.params.get("src")) $("lamp-link").href = "lamp.html?src=" + encodeURIComponent(base);
+
+  function esc(text) {
+    return String(text).replace(/[&<>"']/g, function (c) { return "&#" + c.charCodeAt(0) + ";"; });
+  }
+
+  function badge(d) {
+    var el = $("badge");
+    if (d.ageMs === null) { el.textContent = "waiting"; el.className = "badge"; return; }
+    if (!d.fresh) { el.textContent = "no news " + L.format.duration(d.ageMs); el.className = "badge stale"; return; }
+    el.textContent = d.ageMs < 1500 ? "updated now" : "updated " + L.format.duration(d.ageMs) + " ago";
+    el.className = "badge";
+  }
+
+  function stillText(value) {
+    return value === true ? "still live: yes" : value === false ? "still live: no" : "still live: unknown";
+  }
+
+  function whenText(f) {
+    if (f.sinceMs === undefined) return "";
+    if (f.sinceMs < 1000) return f.status === "cleared" ? "just over" : "just now";
+    var d = L.format.duration(f.sinceMs);
+    if (f.status === "cleared") return "over for " + d;
+    if (f.status === "unknown") return "unknown for " + d;
+    return "for " + d;
+  }
+
+  function findingLevel(f) {
+    if (f.status === "cleared") return "cleared";
+    if (f.status === "unknown") return "unknown";
+    return f.severity;
+  }
+
+  function renderFindings(d) {
+    var list = d.findings.slice().sort(function (a, b) {
+      var order = { critical: 0, warning: 1, unknown: 2, info: 3, cleared: 4 };
+      return order[findingLevel(a)] - order[findingLevel(b)];
+    });
+    var key = JSON.stringify(list.map(function (f) { return [f.code, f.kind, f.id, f.status, f.severity, f.sentence, f.fixUrl]; }));
+    if (key !== listKey) {
+      // Rebuild only when the content changes, and keep keyboard focus where it was.
+      var focused = document.activeElement && document.activeElement.getAttribute("data-focus");
+      $("findings").innerHTML = list.map(function (f, i) {
+        var level = L.LEVELS[findingLevel(f)];
+        var subject = f.kind + ":" + f.id;
+        return '<li class="finding ' + level.cls + '">' + L.svg(level.shape) +
+          '<p class="title"><span class="tag">' + level.word + "</span>" + esc(f.title) + "</p>" +
+          "<p>" + esc(f.sentence) + "</p>" +
+          '<p class="meta"><span data-when="' + i + '"></span> · ' + stillText(f.still_live) + " · " + esc(subject) + "</p>" +
+          (f.status === "cleared" ? "" :
+            '<div class="actions"><a class="button" data-focus="open-' + esc(f.code) + '" href="' + esc(f.fixUrl) + '" target="_blank" rel="noopener noreferrer">Fix guide<span class="visually-hidden">: ' + esc(f.title) + "</span></a>" +
+            '<button type="button" class="copy" data-focus="copy-' + esc(f.code) + '" data-url="' + esc(f.fixUrl) + '">Copy link<span class="visually-hidden">: ' + esc(f.title) + "</span></button></div>") +
+          "</li>";
+      }).join("");
+      listKey = key;
+      if (focused) {
+        var again = document.querySelector('[data-focus="' + focused.replace(/"/g, "") + '"]');
+        if (again) again.focus();
+      }
+    }
+    list.forEach(function (f, i) {
+      var el = document.querySelector('[data-when="' + i + '"]');
+      if (el) el.textContent = whenText(f);
+    });
+    $("no-findings").hidden = list.length > 0;
+  }
+
+  function renderBlind(d) {
+    var names = { capture: "the camera picture", audio: "the sound", link: "each modem", power: "the power board" };
+    var blind = d.checked.filter(function (c) { return c.state === "unknown" && names[c.kind]; }).map(function (c) { return names[c.kind]; });
+    if (blind.length) {
+      $("blind").textContent = "The receiver sees the feed arrive. It can't see " + blind.join(", ").replace(/, ([^,]*)$/, " or $1") + ": ask the streamer, or check their app.";
+    }
+  }
+
+  var timelineKey = "";
+  function renderTimeline() {
+    var key = timeline.events.length + "|" + (timeline.events[0] ? timeline.events[0].at + timeline.events[0].text : "");
+    if (key === timelineKey) return;
+    timelineKey = key;
+    $("timeline").innerHTML = timeline.events.map(function (e) {
+      var level = L.LEVELS[e.level] || L.LEVELS.info;
+      return '<li class="' + level.cls + '"><time datetime="' + new Date(e.at).toISOString() + '">' + L.format.clock(e.at) + "</time>" +
+        L.svg(level.shape) + '<span><span class="tag">' + level.word + "</span>" + esc(e.text) + "</span></li>";
+    }).join("");
+    $("no-events").hidden = timeline.events.length > 0;
+  }
+
+  function render() {
+    var d = L.describe(reader, P.now(), { fixGuide: config && config.fix_guide, sourceName: "the status bridge" });
+    current = d;
+    document.body.className = document.body.className.replace(/\bstate-\w+\b/g, "").trim() + " state-" + d.state;
+    if (d.shape !== lastShape) { $("shape").innerHTML = L.svg(d.shape); lastShape = d.shape; }
+    $("word").textContent = d.word;
+    $("sentence").textContent = d.sentence;
+    document.title = d.word + " · Mod view";
+    badge(d);
+    var open = $("fix-open");
+    if (open.getAttribute("href") !== d.fixUrl) open.setAttribute("href", d.fixUrl);
+    open.textContent = d.headline ? "Open fix guide: " + d.headline.title : "Open fix guide";
+    renderFindings(d);
+    renderBlind(d);
+    if (d.ageMs !== null) timeline.contactChanged(d.fresh, Date.now());
+    renderTimeline();
+    if (config) $("source-line").textContent = "Reading " + config.receiver_name + (config.mode === "replay" ? " (replay)" : "") + " through the local status bridge.";
+    if (d.key !== lastKey) { $("announce").textContent = d.word + ". " + d.sentence; lastKey = d.key; }
+  }
+
+  function copied(ok, what) {
+    $("copied").textContent = ok ? what + " copied." : "Couldn't copy. Select it and copy by hand.";
+  }
+
+  $("fix-copy").addEventListener("click", function () {
+    var url = current ? current.fixUrl : L.DEFAULT_FIX_GUIDE.default;
+    P.copy(url).then(function (ok) { copied(ok, "Fix link"); });
+  });
+  $("findings").addEventListener("click", function (event) {
+    var target = event.target.closest ? event.target.closest("button.copy") : null;
+    if (target) P.copy(target.getAttribute("data-url")).then(function (ok) { copied(ok, "Fix link"); });
+  });
+  $("copy-timeline").addEventListener("click", function () {
+    P.copy(timeline.asText() || "No changes yet.").then(function (ok) { copied(ok, "Timeline"); });
+  });
+
+  P.connect(base, {
+    config: function (c) { config = c; render(); },
+    backlog: function (list) {
+      if (Array.isArray(list)) list.forEach(function (snapshot) { timeline.observe(snapshot); });
+      render();
+    },
+    snapshot: function (text) {
+      if (reader.receive(text, P.now()) === "accepted") {
+        try { timeline.observe(JSON.parse(text)); } catch (e) { /* the reader already rejected bad JSON */ }
+      }
+      render();
+    },
+  });
+  render();
+  setInterval(render, 1000);
+})();
+</script>
+</body>
+</html>

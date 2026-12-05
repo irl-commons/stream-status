@@ -1,0 +1,28 @@
+{
+  "pageCount": 1,
+  "itemCount": 2,
+  "items": [
+    {
+      "name": "feed1",
+      "confName": "all_others",
+      "source": { "type": "srtConn", "id": "9b2f6c1e-0d4a-4f7b-8e3c-5a1d2b9c7e40" },
+      "ready": true,
+      "readyTime": "2026-11-14T20:58:41.120Z",
+      "tracks": ["H264", "MPEG-4 Audio"],
+      "bytesReceived": 731845120,
+      "bytesSent": 715002331,
+      "readers": [{ "type": "rtmpConn", "id": "c1d07e55-8a3b-4b62-9f10-2e7a64d8b913" }]
+    },
+    {
+      "name": "backup",
+      "confName": "all_others",
+      "source": null,
+      "ready": false,
+      "readyTime": null,
+      "tracks": [],
+      "bytesReceived": 0,
+      "bytesSent": 0,
+      "readers": []
+    }
+  ]
+}
