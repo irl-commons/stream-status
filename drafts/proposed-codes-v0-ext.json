@@ -1,0 +1,149 @@
+{
+  "format": "stream-status-codes",
+  "v": 0,
+  "areas": ["stream", "capture", "audio", "power", "heat", "hardware", "link", "transport", "relay", "hub", "upstream", "platform"],
+  "units": ["bit/s", "ms", "count", "dB", "V", "A", "W", "Cel"],
+  "codes": [
+    {
+      "code": "transport.low_bitrate",
+      "added": "0",
+      "subject_kinds": ["transport"],
+      "severity": "warning",
+      "confidence": "measured",
+      "plain_name": "Bitrate is low",
+      "technical_name": "Ingest bitrate arriving at the receiver is below the floor",
+      "evidence": {
+        "transport.bitrate": { "unit": "bit/s" },
+        "transport.bitrate_floor": { "unit": "bit/s" }
+      },
+      "rule": "After a 4 s ramp-up grace period while live, arriving bitrate falls below the warning floor (default 800 kbit/s, warning) or below the collapse floor (default 200 kbit/s, critical). Escalates immediately; lowers or clears after 10 s above the floor, or when the feed stops.",
+      "note": "Default severity is warning; escalates to critical on bitrate collapse. Set still_live to null when bitrate is 0 bit/s while the connection remains open."
+    },
+    {
+      "code": "transport.packet_loss",
+      "added": "0",
+      "subject_kinds": ["transport"],
+      "severity": "warning",
+      "confidence": "measured",
+      "plain_name": "Packets are being lost",
+      "technical_name": "Transport packets lost in transit or dropped as too late",
+      "evidence": {
+        "transport.loss_ratio": {},
+        "transport.lost_packets": { "unit": "count" },
+        "transport.dropped_packets": { "unit": "count" }
+      },
+      "rule": "Over a rolling 10 s window while live, at least 5% of packets are lost before resend or at least 5 packets are dropped as too late (warning), or at least 5% are dropped as too late (critical). Escalates immediately; lowers or clears after 10 s below threshold, or when the feed stops.",
+      "note": "Default severity is warning; escalates to critical when late drops reach 5%. Use confidence likely when packet totals are estimated rather than counted directly. transport.loss_ratio is a dimensionless ratio in [0, 1]; unit encoding is an open RFC item."
+    },
+    {
+      "code": "transport.high_rtt",
+      "added": "0",
+      "subject_kinds": ["transport"],
+      "severity": "warning",
+      "confidence": "measured",
+      "plain_name": "Connection delay is high",
+      "technical_name": "High transport round-trip time between encoder and receiver",
+      "evidence": {
+        "transport.rtt": { "unit": "ms" },
+        "transport.latency": { "unit": "ms" }
+      },
+      "rule": "While live, measured transport round-trip time reaches 1000 ms or more. Raises immediately; clears after 10 s below the threshold, or when the feed stops.",
+      "note": "transport.latency carries the configured SRT receive latency buffer when the receiver reports it."
+    },
+    {
+      "code": "stream.feed_stopped",
+      "added": "0",
+      "subject_kinds": ["stream"],
+      "severity": "warning",
+      "confidence": "measured",
+      "plain_name": "Stream feed stopped",
+      "technical_name": "Publisher disconnected from the receiver after being live",
+      "evidence": {
+        "stream.down_ms": { "unit": "ms" },
+        "stream.live_ms": { "unit": "ms" },
+        "stream.gap_ms": { "unit": "ms" }
+      },
+      "rule": "A feed that was reaching the receiver disconnects, setting live.state to not_live and still_live to false. Stays active for up to 10 minutes so readers can distinguish a recent drop from an idle receiver. Clears with stream.gap_ms when the publisher returns, or is removed after the ended window.",
+      "note": "Severity is warning rather than critical because a receiver cannot tell whether the operator stopped the stream on purpose."
+    },
+    {
+      "code": "relay.stats_stale",
+      "added": "0",
+      "subject_kinds": ["relay"],
+      "severity": "warning",
+      "confidence": "measured",
+      "plain_name": "Receiver stats are stale",
+      "technical_name": "Receiver statistics endpoint unreachable, unreadable, or frozen",
+      "evidence": {
+        "relay.failure": { "values": ["timeout", "refused", "http_error", "bad_payload", "frozen", "ambiguous"] },
+        "relay.stale_ms": { "unit": "ms" },
+        "relay.http_status": {}
+      },
+      "rule": "Receiver statistics cannot be fetched or parsed, or a monotonic receiver clock stops advancing, for 6 s (3 polls). Sets live.state to unknown and marks open findings unknown until fresh stats return, then clears with the stale spell duration.",
+      "note": "Never reads healthy while stats are unavailable. relay.http_status is included only when relay.failure is http_error; unitless numeric encoding is an open RFC item."
+    },
+    {
+      "code": "capture.frames_held",
+      "added": "0",
+      "subject_kinds": ["capture"],
+      "severity": "warning",
+      "confidence": "measured",
+      "plain_name": "Picture keeps freezing",
+      "technical_name": "Selected input delivering held frames in bursts",
+      "evidence": {
+        "capture.holds": { "unit": "count" },
+        "capture.longest_hold_ms": { "unit": "ms" },
+        "capture.input": { "values": ["hdmi", "sdi", "usb", "network", "other"] }
+      },
+      "rule": "While streaming, the selected input delivers no new frame for 1 s or more, or for 0.5 s or more three times within 30 s. Clears after 30 s without such a hold, at stream stop, or when the selection changes. Not raised for standby or deliberately synthetic sources.",
+      "note": "Covers the short and repeated freezes below capture.signal_lost. A hold long enough for capture.signal_lost raises that code too."
+    },
+    {
+      "code": "audio.dropouts",
+      "added": "0",
+      "subject_kinds": ["audio"],
+      "severity": "warning",
+      "confidence": "likely",
+      "plain_name": "Sound keeps cutting out",
+      "technical_name": "Short or repeated digital-silence gaps in the program audio",
+      "evidence": {
+        "audio.gaps": { "unit": "count" },
+        "audio.longest_gap_ms": { "unit": "ms" }
+      },
+      "rule": "From fresh meter readings while streaming, the program audio shows digital silence for 3 s or more, or three gaps of 2 s or more within 60 s. Clears after 60 s without such a gap. A stale or missing meter is unknown, not a gap. Not raised when the sound was muted or no audio source was chosen.",
+      "note": "Likely, not measured: a quiet scene can produce gaps. A gap long enough for audio.silent raises that code too."
+    },
+    {
+      "code": "upstream.frames_dropped",
+      "added": "0",
+      "subject_kinds": ["upstream"],
+      "severity": "warning",
+      "confidence": "measured",
+      "plain_name": "Frames lost on the way to a platform",
+      "technical_name": "Output to one platform dropping frames or falling behind",
+      "evidence": {
+        "upstream.dropped_frames": { "unit": "count" },
+        "upstream.send_rate": { "unit": "bit/s" },
+        "upstream.backlog_ms": { "unit": "ms" }
+      },
+      "rule": "For one platform output while streaming, at least 30 frames are dropped within 10 s, or the send backlog stays above 2000 ms for 5 s. Clears after 30 s without drops and with the backlog under 500 ms. One finding per output; the subject id names the output, never the account.",
+      "note": "Lets a reader say that one platform's path is struggling while the others are fine, instead of leaving the platform side unknown."
+    },
+    {
+      "code": "audio.mix_changed",
+      "added": "0",
+      "subject_kinds": ["audio"],
+      "severity": "info",
+      "confidence": "measured",
+      "plain_name": "Sound source changed",
+      "technical_name": "Live program audio inputs switched, muted or unmuted",
+      "evidence": {
+        "audio.inputs_active": { "unit": "count" },
+        "audio.inputs_muted": { "unit": "count" },
+        "audio.change": { "values": ["switched", "muted", "unmuted", "other"] }
+      },
+      "rule": "While streaming, an audio input that feeds the program is switched, muted or unmuted, or a playing media source is muted. Stays active for 30 s after the last change, then clears.",
+      "note": "Not a fault on its own. Explains wrong-microphone and muted-source moments that viewers report while the program audio is not silent."
+    }
+  ]
+}

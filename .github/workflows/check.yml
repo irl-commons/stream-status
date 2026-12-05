@@ -20,6 +20,7 @@ jobs:
       - run: python tools/stream_status.py validate docs/examples/*.json
       - run: python -m json.tool schema/stream-status.v0.schema.json > /dev/null
       - run: python -m json.tool codes/v0.json > /dev/null
+      - run: python -m json.tool drafts/proposed-codes-v0-ext.json > /dev/null
 
   typescript:
     runs-on: ubuntu-latest

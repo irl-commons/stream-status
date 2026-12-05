@@ -133,7 +133,10 @@ Every IRL receiver can report these, which makes them good candidates for
 `codes/v0.json`: `transport.low_bitrate`, `transport.packet_loss`,
 `transport.high_rtt` (subject kind `transport`), `stream.feed_stopped`
 (`stream`), and `relay.stats_stale` (`relay`), with the evidence keys above
-minus the prefix. Until then the extension codes keep every snapshot valid.
+minus the prefix. See the [proposed extension codes RFC](../../docs/proposed-extension-codes.md)
+and [`drafts/proposed-codes-v0-ext.json`](../../drafts/proposed-codes-v0-ext.json)
+for the reconciled draft entries. Until then the extension codes keep every
+snapshot valid.
 
 ## Fix guide links
 

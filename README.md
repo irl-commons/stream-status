@@ -35,6 +35,7 @@ stream-status lets each part say it once, in one shape, so any app can show it: 
 | [`spec/in-band-v0.md`](spec/in-band-v0.md) | A compact form of the same record carried inside the video (SEI), on paper |
 | [`schema/stream-status.v0.schema.json`](schema/stream-status.v0.schema.json) | JSON Schema (2020-12) for a snapshot |
 | [`codes/v0.json`](codes/v0.json) | The registry of finding codes |
+| [`drafts/proposed-codes-v0-ext.json`](drafts/proposed-codes-v0-ext.json) | Draft extension codes proposed for v0 ([RFC](docs/proposed-extension-codes.md)) |
 | [`fixtures/`](fixtures/README.md) | Valid and invalid snapshots, reader cases, in-band bytes |
 | [`tools/stream_status.py`](tools/stream_status.py) | Validator, reference reader and in-band codec (Python 3, needs `jsonschema`) |
 | [`packages/`](packages/README.md) | Language packages built from the schema: [TypeScript](packages/typescript/README.md) now, Swift, Kotlin and Rust planned |
