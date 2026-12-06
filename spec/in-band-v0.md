@@ -15,9 +15,9 @@ video itself keeps them exactly in step:
   that decodes it (a receiver, a relay, a recorder, an analyser) can subtract
   that from its own synced clock.
 - **"This frame isn't the camera."** A standby picture, a privacy cover or a
-  BRB scene is deliberate. A frozen-picture detector downstream needs to know
-  that, frame by frame.
-- **Repeated and dropped frames at the source.** "Frozen at the sender" and
+  BRB scene is deliberate. A frozen-picture detector later in the chain needs
+  to know that, frame by frame.
+- **Repeated and dropped frames at the sender.** "Frozen at the sender" and
   "frozen later" look the same at the far end unless the sender counts.
 - **A digest of the findings,** so a receiver sees that something is wrong and
   which snapshot to fetch, even when it has no side channel.
@@ -154,10 +154,11 @@ Fields that weren't in the message are absent from `source` and `frame`.
 
 ## Privacy
 
-Anyone downstream can record and re-publish a stream. In-band data therefore
-carries **no labels, no summaries and no evidence**: only codes, subject kinds,
-subject ids, severities, counters and times. Subject ids MUST follow the
-snapshot rules (no network names or identifiers of people or devices).
+Anyone later in the chain can record and re-publish a stream. In-band data
+therefore carries **no labels, no summaries and no evidence**: only codes,
+subject kinds, subject ids, severities, counters and times. Subject ids MUST
+follow the snapshot rules (no network names or identifiers of people or
+devices).
 
 ## Using it as a reader
 

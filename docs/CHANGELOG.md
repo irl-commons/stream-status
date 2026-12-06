@@ -6,6 +6,11 @@ here.
 
 ## Unreleased
 
+- Spec wording: added a short terminology table (`1.1 Words`), settled on
+  "earlier" and "later" in the chain instead of directional "upstream" or
+  "downstream", and expanded `5.1 Areas` with a chain diagram and placement
+  rules for local hub stages, several relays and several destinations. No
+  schema or registry change.
 - The repository moved to [irl-commons/stream-status](https://github.com/irl-commons/stream-status);
   old links and clones redirect. The initiative that started the format is
   now called IRL Commons, and the README says so.
